@@ -139,13 +139,13 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label class="block text-sm font-semibold mb-1">ยศ <span class="text-red-500">*</span></label>
-              <input type="text" id="req-rank" required placeholder="เช่น ส.ต.ต., ร.ต.อ."
+              <input type="text" id="req-rank" required placeholder="ตัวอย่าง: ส.ต.ต., ร.ต.อ."
                      onblur="this.value = normalizePoliceRank(this.value)"
                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm">
             </div>
             <div class="sm:col-span-2">
               <label class="block text-sm font-semibold mb-1">ชื่อ - นามสกุล <span class="text-red-500">*</span></label>
-              <input type="text" id="req-fullname" required placeholder="เช่น ปภาวิน สัมพัฒนตระกูล"
+              <input type="text" id="req-fullname" required placeholder="ตัวอย่าง: สมชาย ตัวอย่างดี"
                      onblur="this.value = normalizeSpaces(this.value)"
                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm">
             </div>
@@ -154,13 +154,13 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-sm font-semibold mb-1">ตำแหน่ง <span class="text-red-500">*</span></label>
-              <input type="text" id="req-position" required placeholder="เช่น ผบ.หมู่(ป.), รอง สว.จร."
+              <input type="text" id="req-position" required placeholder="ตัวอย่าง: ผบ.หมู่(ป.), รอง สว.จร."
                      onblur="this.value = normalizeSpaces(this.value)"
                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm">
             </div>
             <div>
               <label class="block text-sm font-semibold mb-1">สังกัด (สน./สภ./บก./บช.) <span class="text-red-500">*</span></label>
-              <input type="text" id="req-unit" required placeholder="เช่น สภ.ไม้รูด"
+              <input type="text" id="req-unit" required placeholder="ตัวอย่าง: สภ.เมืองตัวอย่าง"
                      onblur="this.value = normalizeSpaces(this.value)"
                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm">
             </div>
@@ -169,7 +169,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-sm font-semibold mb-1">เบอร์โทรศัพท์ (9-10 หลัก) <span class="text-red-500">*</span></label>
-              <input type="tel" id="req-phone" required maxlength="10" pattern="[0-9]{9,10}" placeholder="0623891117"
+              <input type="tel" id="req-phone" required maxlength="10" pattern="[0-9]{9,10}" placeholder="ตัวอย่าง: 0812345678"
                      oninput="this.value = cleanNumericInput(this.value, 10)"
                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm font-mono">
             </div>
@@ -178,7 +178,7 @@
                 <span>เลขบัตรประชาชน 13 หลัก <span class="text-red-500">*</span></span>
                 <span id="req-cid-status" class="text-[11px] font-normal"></span>
               </label>
-              <input type="text" id="req-cid" required maxlength="13" pattern="[0-9]{13}" placeholder="1219800345937"
+              <input type="text" id="req-cid" required maxlength="13" pattern="[0-9]{13}" placeholder="ตัวอย่าง: 1234567890121"
                      oninput="this.value = cleanNumericInput(this.value, 13); updateCidHint('req-cid', 'req-cid-status')"
                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm font-mono">
             </div>
@@ -194,7 +194,7 @@
 
           <div>
             <label class="block text-sm font-semibold mb-1">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
-            <textarea id="req-remark" rows="2" placeholder="ระบุเหตุผลการขอสิทธิ์ ย้ายสังกัด หรือข้อมูลเพิ่มเติมสำหรับ Admin"
+            <textarea id="req-remark" rows="2" placeholder="ตัวอย่าง: ขอสิทธิ์ใหม่สำหรับปฏิบัติหน้าที่จราจร หรือ แจ้งย้ายสังกัด"
                       class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm"></textarea>
           </div>
 
@@ -224,7 +224,7 @@
             <div class="relative flex-1">
               <i class="fa-solid fa-id-card absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
               <input type="text" id="status-cid" required maxlength="13" pattern="[0-9]{13}"
-                     placeholder="กรอกเลขบัตรประชาชน 13 หลัก"
+                     placeholder="ตัวอย่าง: 1234567890121"
                      oninput="this.value = cleanNumericInput(this.value, 13)"
                      class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none font-mono text-sm">
             </div>
@@ -269,7 +269,7 @@
         <form onsubmit="adminLogin(event)" class="space-y-4 text-left">
           <div>
             <label class="block text-xs font-semibold mb-1">ชื่อผู้ดำเนินการ (Admin Name)</label>
-            <input type="text" id="admin-name-input" required placeholder="เช่น ร.ต.อ.วัชร์ชัยนันท์"
+            <input type="text" id="admin-name-input" required placeholder="ตัวอย่าง: ร.ต.อ.สมศักดิ์ (Admin)"
                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm outline-none focus:ring-2 focus:ring-rtp-maroon">
           </div>
           <div>
@@ -412,7 +412,7 @@
                 </label>
                 <button type="button" onclick="loadBulkSampleText()"
                         class="text-[11px] font-semibold text-rtp-navy dark:text-amber-400 hover:underline flex items-center gap-1">
-                  <i class="fa-solid fa-flask"></i> วางตัวอย่าง 3 นาย (ทดสอบเลขไทย+ยศตกจุด)
+                  <i class="fa-solid fa-flask"></i> วางข้อความตัวอย่างสมมติ 3 นาย (ทดสอบเลขไทย+ยศตกจุด)
                 </button>
               </div>
               <textarea id="sp-raw-text" rows="6" placeholder="วางข้อความขอสิทธิ์ 1 นาย หรือหลายนายเรียงข้อ (1., 2., 3. ...) จาก LINE ที่นี่..."
@@ -537,7 +537,7 @@
         <div>
           <label class="block text-xs font-bold mb-1">หมายเหตุจาก Admin (แสดงให้ผู้ขอเห็น)</label>
           <textarea id="modal-admin-remark" rows="3" placeholder="เช่น เปิดสิทธิ์ในระบบ PRS เรียบร้อยแล้ว สามารถเข้าใช้งานได้ทันที"
-                    class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm"></textarea>
+                    class="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button onclick="closeStatusModal()" class="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-semibold">ยกเลิก</button>
@@ -630,9 +630,6 @@
       handleDeepLinkOnLoad();
     });
 
-    /**
-     * อ่านพารามิเตอร์ ?tab= และ ?cid= จาก URL เพื่อเปิดไปยังแท็บเป้าหมายทันที
-     */
     function handleDeepLinkOnLoad() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -659,15 +656,12 @@
       document.getElementById(`section-${tabName}`).classList.remove('hidden');
       document.getElementById(`tab-btn-${tabName}`).classList.add('tab-active');
 
-      // อัปเดตพารามิเตอร์บน URL โดยไม่รีเฟรชหน้า
       if (updateUrl) {
         try {
           const url = new URL(window.location.href);
           url.searchParams.set('tab', tabName);
           window.history.replaceState({}, '', url.toString());
-        } catch (err) {
-          // ทำงานใน iFrame ที่ล็อก history API
-        }
+        } catch (err) {}
       }
     }
 
@@ -710,18 +704,12 @@
     // 3. FEATURE 6: THAI TEXT & POLICE RANK NORMALIZER
     // =========================================================================
 
-    /**
-     * แปลงเลขไทย ๐-๙ เป็นเลขอารบิก 0-9
-     */
     function normalizeThaiDigits(str) {
       if (!str) return '';
       const thaiDigits = '๐๑๒๓๔๕๖๗๘๙';
       return String(str).replace(/[๐-๙]/g, ch => String(thaiDigits.indexOf(ch)));
     }
 
-    /**
-     * ทำความสะอาดข้อความทั่วไป: แปลงเลขไทย, แก้สระเเ -> แ, ลบอักขระล่องหนและช่องว่างเกิน
-     */
     function normalizeThaiText(str) {
       if (!str) return '';
       return normalizeThaiDigits(str)
@@ -740,9 +728,6 @@
       return maxLen ? digits.slice(0, maxLen) : digits;
     }
 
-    /**
-     * จัดมาตรฐานยศตำรวจไทยให้มีจุดครบถ้วน (เช่น ส.ต.ต -> ส.ต.ต., รตอ -> ร.ต.อ.)
-     */
     function normalizePoliceRank(rawRank) {
       if (!rawRank) return '';
       let text = normalizeSpaces(rawRank);
@@ -782,9 +767,6 @@
       return normalized;
     }
 
-    /**
-     * ตรวจสอบสูตร Check Digit ของเลขบัตรประชาชนไทย 13 หลัก
-     */
     function validateThaiCitizenId(cid) {
       const clean = cleanNumericInput(cid, 13);
       if (clean.length !== 13) return false;
@@ -822,11 +804,12 @@
     }
 
     function loadBulkSampleText() {
+      // ข้อมูลตัวอย่างสมมติทั้งหมด (ไม่ใช่ข้อมูลจริง)
       document.getElementById('sp-raw-text').value =
-`เรียน admin ขอสิทธิ์ใช้งานระบบ prs ระดับ เจ้าหน้าที่บันทึกข้อมูล สภ.ไม้รูด
-1. ส.ต.ต ปภาวิน สัมพัฒนตระกูล ตำเเหน่ง ผบ.หมู่(ป.)สภ.ไม้รูด เบอร์ 062-389-1117 หมายเลขบัตรประชาชน 1-2198-00345-93-7
-2. ดต สมชาย ใจดี ตำแหน่ง ผบ.หมู่(จร.) สภ.ไม้รูด โทร ๐๘๑-๒๓๔-๕๖๗๘ เลขบัตร ๑๑๐๐๑๐๐๑๒๓๔๕๖
-3. ร.ต.อ สมศักดิ์ รักชาติ ตำแหน่ง สว.จร. สภ.ไม้รูด เบอร์ 0899998888 เลขบัตรประชาชน 3100500987654 สิทธิ์ หัวหน้าจราจรของ สน./สภ.`;
+`เรียน admin ขอสิทธิ์ใช้งานระบบ prs ระดับ เจ้าหน้าที่บันทึกข้อมูล สภ.เมืองตัวอย่าง
+1. ส.ต.ต สมชาย ตัวอย่างหนึ่ง ตำเเหน่ง ผบ.หมู่(ป.)สภ.เมืองตัวอย่าง เบอร์ 081-234-5678 หมายเลขบัตรประชาชน 1-2345-67890-12-1
+2. ดต วิชัย ตัวอย่างสอง ตำแหน่ง ผบ.หมู่(จร.) สภ.เมืองตัวอย่าง โทร ๐๘๒-๓๔๕-๖๗๘๙ เลขบัตร ๑-๑๐๐๑-๐๐๑๒๓-๔๕-๔
+3. ร.ต.อ สมศักดิ์ ตัวอย่างสาม ตำแหน่ง สว.จร. สภ.เมืองตัวอย่าง เบอร์ 089-000-1111 เลขบัตรประชาชน 1111111111119 สิทธิ์ หัวหน้าจราจรของ สน./สภ.`;
       parseBulkLineText();
     }
 
@@ -836,19 +819,12 @@
       renderBulkPreviewTable();
     }
 
-    /**
-     * สังเคราะห์ข้อความจาก LINE รองรับทั้ง 1 นาย และหลายคนพร้อมกัน
-     */
     function parseBulkLineText() {
       const rawInput = document.getElementById('sp-raw-text').value;
       if (!rawInput.trim()) return showToast('กรุณาวางข้อความจาก LINE ก่อนครับ', 'error');
 
       const cleanedFull = normalizeThaiText(rawInput);
-
-      // แยกบริบทส่วนหัว (เช่น สังกัดหรือระดับสิทธิ์ที่เขียนรวมไว้บรรทัดแรก)
       const headerContext = extractGlobalContext(cleanedFull);
-
-      // กลยุทธ์แยกข้อความออกเป็นบล็อกรายบุคคล
       const blocks = splitIntoOfficerBlocks(cleanedFull);
 
       bulkParsedRows = blocks.map(block => parseSingleOfficerBlock(block, headerContext))
@@ -875,36 +851,24 @@
       const rankHintRegex = /(?:ว่าที่\s*)?(?:พล\.?ต\.?[อทต]\.?|พ\.?ต\.?[อทต]\.?|ร\.?ต\.?[อทต]\.?|ด\.?ต\.?|จ\.?ส\.?ต\.?|ส\.?ต\.?[อทต]\.?)/;
       const cidHintRegex = /(?:\d[\s-]*){13}/;
 
-      // กลยุทธ์ที่ 1: แยกตามเลขลำดับข้อขึ้นต้นบรรทัด (1. , 2. , 1) , 2) )
       const numberedParts = text.split(/(?=^\s*\d{1,2}\s*[\.\)]\s*)/m).map(s => s.trim()).filter(Boolean);
       const validNumbered = numberedParts.filter(p => /^\d{1,2}\s*[\.\)]/.test(p) && (rankHintRegex.test(p) || cidHintRegex.test(p)));
-      if (validNumbered.length >= 2) {
-        return validNumbered;
-      }
+      if (validNumbered.length >= 2) return validNumbered;
 
-      // กลยุทธ์ที่ 2: แยกตามย่อหน้าเว้นบรรทัดว่าง
       const paraParts = text.split(/\n\s*\n+/).map(s => s.trim()).filter(Boolean);
       const validParas = paraParts.filter(p => rankHintRegex.test(p) || cidHintRegex.test(p));
-      if (validParas.length >= 2) {
-        return validParas;
-      }
+      if (validParas.length >= 2) return validParas;
 
-      // กลยุทธ์ที่ 3: แต่ละบรรทัดมีเลขบัตร 13 หลักแยกคนละบรรทัด
       const lines = text.split('\n').map(s => s.trim()).filter(Boolean);
       const cidLines = lines.filter(l => cidHintRegex.test(l));
-      if (cidLines.length >= 2) {
-        return cidLines;
-      }
+      if (cidLines.length >= 2) return cidLines;
 
-      // กลยุทธ์ที่ 4: ข้อความสำหรับ 1 นาย
       return [text];
     }
 
     function parseSingleOfficerBlock(block, context) {
-      // ลบเลขข้อนำหน้า (เช่น "1. " หรือ "2) ")
       const cleanBlock = block.replace(/^\s*\d{1,2}\s*[\.\)]\s*/, '').trim();
 
-      // 1) เลขบัตรประชาชน 13 หลัก (รองรับมีขีด/เว้นวรรคคั่น)
       let citizenId = '';
       const cidFlexMatch = cleanBlock.match(/\b\d(?:[\s-]?\d){12}\b/);
       if (cidFlexMatch) {
@@ -914,7 +878,6 @@
         if (compactDigits) citizenId = compactDigits[0];
       }
 
-      // 2) เบอร์โทรศัพท์ 9-10 หลัก (เลี่ยงไม่ให้ซ้ำกับเลขในบัตร 13 หลัก)
       const withoutCid = cidFlexMatch ? cleanBlock.replace(cidFlexMatch[0], ' ') : cleanBlock;
       let phone = '';
       const phoneFlexMatch = withoutCid.match(/\b0[6892](?:[\s-]?\d){7,8}\b/);
@@ -922,7 +885,6 @@
         phone = phoneFlexMatch[0].replace(/[^0-9]/g, '');
       }
 
-      // 3) ยศและชื่อ-นามสกุล (รองรับยศตกจุด เช่น ส.ต.ต / รตอ / ดต)
       const rankPattern = /(ว่าที่\s*)?(พล\.?ต\.?อ\.?|พล\.?ต\.?ท\.?|พล\.?ต\.?ต\.?|พ\.?ต\.?อ\.?|พ\.?ต\.?ท\.?|พ\.?ต\.?ต\.?|ร\.?ต\.?อ\.?|ร\.?ต\.?ท\.?|ร\.?ต\.?ต\.?|ด\.?ต\.?|จ\.?ส\.?ต\.?|ส\.?ต\.?อ\.?|ส\.?ต\.?ท\.?|ส\.?ต\.?ต\.?)(\s*\(หญิง\))?\s*([ก-๙]+)\s+([ก-๙]+)/;
       const nameMatch = cleanBlock.match(rankPattern);
       let rank = '';
@@ -933,15 +895,12 @@
         fullName = `${nameMatch[4]} ${nameMatch[5]}`.trim();
       }
 
-      // 4) สังกัด (สน./สภ./บก./ภ.จว./บช./กก.)
       const unitMatch = cleanBlock.match(/(สน\.|สภ\.|บก\.|ภ\.จว\.|บช\.|กก\.)\s*[ก-๙0-9.\-]+?(?=\s|$|\n|เบอร์|โทร|หมายเลข|เลขบัตร|สิทธิ์|ระดับ)/);
       const unit = unitMatch ? unitMatch[0].replace(/\s+/g, '') : (context.defaultUnit || '');
 
-      // 5) ตำแหน่ง
       const posMatch = cleanBlock.match(/ตำแหน่ง\s*([^\n]+?)(?=\s*(?:สน\.|สภ\.|บก\.|ภ\.จว\.|บช\.|กก\.|\n|เบอร์|โทร|หมายเลข|เลขบัตร|สิทธิ์|$))/);
       const position = posMatch ? posMatch[1].trim() : '';
 
-      // 6) ระดับสิทธิ์
       const roleRequested = matchRoleFromText(cleanBlock) || context.defaultRole || 'เจ้าหน้าที่ผู้บันทึกข้อมูล';
 
       return {
@@ -959,7 +918,6 @@
 
     function matchRoleFromText(text) {
       const lower = (text || '').toLowerCase();
-      // ตรวจสิทธิ์เฉพาะเจาะจงก่อน (หัวหน้าจราจร, รอง ผบก, คณะอนุ, ดูข้อมูล ฯลฯ) แล้วค่อย fallback เป็นบันทึกข้อมูล
       const priorityOrder = ['R09', 'R08', 'R02', 'R03', 'R07', 'R06', 'R05', 'R04', 'R01', 'R10'];
       for (const id of priorityOrder) {
         const role = ROLES_DATA.find(r => r.id === id);
@@ -1074,7 +1032,6 @@
     async function submitBulkSmartPaste() {
       if (bulkParsedRows.length === 0) return;
 
-      // ตรวจสอบความครบถ้วนของเลขบัตร 13 หลักและชื่อ-สกุล
       const invalidIdx = bulkParsedRows.findIndex(r => !r.fullName.trim() || cleanNumericInput(r.citizenId, 13).length !== 13);
       if (invalidIdx !== -1) {
         return showToast(`แถวที่ ${invalidIdx + 1} กรุณาระบุชื่อ-สกุลและเลขบัตร 13 หลักให้ครบถ้วน`, 'error');
@@ -1136,7 +1093,6 @@
         </div>`;
       modal.classList.remove('hidden');
 
-      // ค้นหาจากหน่วยความจำฝั่งเว็บไว้ก่อน เผื่อกรณี Backend ยังไม่ได้อัปเดต
       const localMatches = allRequests.filter(r => r.citizenId === citizenId);
 
       try {
@@ -1494,7 +1450,6 @@
       const search = document.getElementById('filter-search').value.toLowerCase();
       const statusFilter = document.getElementById('filter-status').value;
 
-      // นับจำนวนคำขอต่อเลขบัตร 13 หลัก เพื่อแสดงป้ายแจ้งเตือนหากมีหลายประวัติ
       const cidCounts = {};
       allRequests.forEach(r => {
         if (r.citizenId) cidCounts[r.citizenId] = (cidCounts[r.citizenId] || 0) + 1;
