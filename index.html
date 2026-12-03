@@ -108,11 +108,6 @@
             <i class="fa-solid fa-file-signature"></i>
             <span>ขอสิทธิ์ใช้งาน</span>
           </button>
-          <button onclick="switchTab('status')" id="tab-btn-status"
-                  class="tab-btn whitespace-nowrap py-3.5 px-3 sm:px-4 text-sm flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-rtp-navy dark:hover:text-amber-300 transition">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <span>ตรวจสอบสถานะ</span>
-          </button>
           <button onclick="switchTab('guide')" id="tab-btn-guide"
                   class="tab-btn whitespace-nowrap py-3.5 px-3 sm:px-4 text-sm flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-rtp-navy dark:hover:text-amber-300 transition">
             <i class="fa-solid fa-book-open"></i>
@@ -231,35 +226,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: CHECK STATUS ==================== -->
-    <section id="section-status" class="tab-section hidden">
-      <div class="max-w-2xl mx-auto space-y-6">
-        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
-          <h2 class="text-lg font-bold text-rtp-navy dark:text-amber-400 mb-1">ตรวจสอบสถานะการขอสิทธิ์</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">กรอกเลขบัตรประจำตัวประชาชน 13 หลัก เพื่อดูแถบความคืบหน้า ลำดับคิว และดาวน์โหลดใบยืนยันสิทธิ์</p>
-
-          <form onsubmit="checkStatus(event)" class="flex flex-col sm:flex-row gap-3">
-            <div class="relative flex-1">
-              <i class="fa-solid fa-id-card absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-              <input type="text" id="status-cid" required maxlength="13" pattern="[0-9]{13}"
-                     placeholder="ตัวอย่าง: 1234567890121"
-                     oninput="this.value = cleanNumericInput(this.value, 13)"
-                     class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none font-mono text-sm">
-            </div>
-            <button type="submit" id="btn-check-status"
-                    class="px-6 py-2.5 rounded-lg bg-rtp-navy hover:bg-rtp-navyLight text-white font-semibold text-sm shadow flex items-center justify-center gap-2 transition">
-              <i class="fa-solid fa-magnifying-glass"></i>
-              <span>ตรวจสอบ</span>
-            </button>
-          </form>
-        </div>
-
-        <!-- Status Result Area (Visual Progress Stepper + Queue + Slip) -->
-        <div id="status-results" class="space-y-4"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: ROLES GUIDE ==================== -->
+    <!-- ==================== TAB 2: ROLES GUIDE ==================== -->
     <section id="section-guide" class="tab-section hidden">
       <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -658,10 +625,9 @@
             <i class="fa-brands fa-line text-lg"></i>
             <span>คัดลอกข้อความแจ้งในกลุ่ม LINE</span>
           </button>
-          <button type="button" onclick="goStatusFromTemplateModal()"
-                  class="py-2.5 px-4 rounded-xl bg-rtp-navy hover:bg-rtp-navyLight text-white font-semibold text-xs sm:text-sm shadow flex items-center justify-center gap-1.5 transition">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <span>ดูสถานะคิว</span>
+          <button type="button" onclick="closeLineTemplateModal()"
+                  class="py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+            <span>ปิดหน้าต่าง</span>
           </button>
         </div>
       </div>
@@ -783,7 +749,7 @@
     // =========================================================================
     const API_URL = 'https://script.google.com/macros/s/AKfycbz5Z5kypcgGiM6181HMWw3VLnfNEOMtMMW36vHWanGSm2NHSMP92IdwdbOaXxkPQN8NgA/exec';
     const PRS_LOGIN_URL = 'https://prs.police.go.th/login';
-    const VALID_TABS = ['request', 'status', 'guide', 'admin'];
+    const VALID_TABS = ['request', 'guide', 'admin'];
 
     const ROLES_DATA = [
       { id: 'R01', name: 'เจ้าหน้าที่ผู้บันทึกข้อมูล', group: 'ระดับปฏิบัติการ (สถานี)', desc: 'บันทึก แก้ไข และอัปเดตข้อมูลอุบัติเหตุทางถนนในเขตรับผิดชอบของ สน./สภ.', keywords: ['บันทึกข้อมูล', 'ผู้บันทึก', 'เจ้าหน้าที่บันทึก', 'บันทึก'] },
@@ -827,7 +793,6 @@
     let wizardRecommendedRole = null;
     let activeLineTemplateData = null;
     let stepCopyState = {};       // เก็บขั้นตอน Copy ทีละขั้นราย requestId (0, 1, 2, 3)
-    let statusItemsCache = {};    // เก็บรายการสถานะสำหรับสร้างสลิปและข้อความ LINE
     let currentSlipReqId = '';
 
     // =========================================================================
@@ -845,14 +810,9 @@
       try {
         const params = new URLSearchParams(window.location.search);
         const tabParam = (params.get('tab') || '').toLowerCase().trim();
-        const cidParam = cleanNumericInput(params.get('cid') || '', 13);
 
         if (VALID_TABS.includes(tabParam)) {
           switchTab(tabParam, false);
-        }
-        if (tabParam === 'status' && cidParam.length === 13) {
-          document.getElementById('status-cid').value = cidParam;
-          checkStatus();
         }
       } catch (err) {}
     }
@@ -999,92 +959,8 @@
       document.getElementById('line-template-modal').classList.add('hidden');
     }
 
-    function goStatusFromTemplateModal() {
-      const cid = activeLineTemplateData && activeLineTemplateData.citizenId ? activeLineTemplateData.citizenId : '';
-      closeLineTemplateModal();
-      if (cid) {
-        document.getElementById('status-cid').value = cid;
-        switchTab('status');
-        checkStatus();
-      } else {
-        switchTab('status');
-      }
-    }
-
     // =========================================================================
-    // 5. NEW FEATURE 4: VISUAL PROGRESS STEPPER + QUEUE RENDERER
-    // =========================================================================
-
-    function buildProgressStepperHtml(item) {
-      const isApproved = item.status === 'อนุมัติแล้ว';
-      const isRejected = item.status === 'ไม่อนุมัติ/แก้ไขข้อมูล';
-      const isPending = !isApproved && !isRejected;
-
-      const queueLabel = isPending
-        ? (item.queuePosition
-            ? `คิวที่ ${item.queuePosition}${item.totalPending ? ' จาก ' + item.totalPending : ''}`
-            : 'กำลังรอตรวจสอบ')
-        : (isApproved ? 'เปิดสิทธิ์เสร็จสิ้น' : 'ต้องแก้ไขข้อมูล');
-
-      const line12Color = 'bg-emerald-500';
-      const line23Color = isApproved ? 'bg-emerald-500' : (isRejected ? 'bg-rose-400' : 'bg-slate-200 dark:bg-slate-700');
-
-      const step2Circle = isApproved
-        ? 'bg-emerald-500 text-white'
-        : (isRejected ? 'bg-rose-500 text-white' : 'bg-amber-500 text-white step-pulse');
-      const step2Icon = isApproved ? 'fa-check' : (isRejected ? 'fa-xmark' : 'fa-hourglass-half');
-
-      const step3Circle = isApproved
-        ? 'bg-emerald-500 text-white'
-        : (isRejected ? 'bg-rose-100 text-rose-600 dark:bg-rose-900/40 dark:text-rose-400 border border-rose-300' : 'bg-slate-200 dark:bg-slate-700 text-slate-400');
-      const step3Icon = isApproved ? 'fa-shield-check fa-check-double' : (isRejected ? 'fa-triangle-exclamation' : 'fa-flag-checkered');
-
-      return `
-        <div class="my-4 px-2">
-          <div class="relative flex items-start justify-between">
-            <!-- Connector Lines -->
-            <div class="absolute top-4 left-[16%] right-[50%] h-1 ${line12Color} rounded-full"></div>
-            <div class="absolute top-4 left-[50%] right-[16%] h-1 ${line23Color} rounded-full"></div>
-
-            <!-- Step 1 -->
-            <div class="relative z-10 flex flex-col items-center w-1/3 text-center">
-              <div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs shadow">
-                <i class="fa-solid fa-check"></i>
-              </div>
-              <span class="mt-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">1. รับเรื่องแล้ว</span>
-              <span class="text-[10px] text-slate-400">เข้าสู่ระบบแล้ว</span>
-            </div>
-
-            <!-- Step 2 -->
-            <div class="relative z-10 flex flex-col items-center w-1/3 text-center">
-              <div class="w-8 h-8 rounded-full ${step2Circle} flex items-center justify-center text-xs shadow">
-                <i class="fa-solid ${step2Icon}"></i>
-              </div>
-              <span class="mt-1.5 text-[11px] font-bold ${isPending ? 'text-amber-700 dark:text-amber-300' : (isApproved ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400')}">
-                2. รอคิวเปิดสิทธิ์
-              </span>
-              <span class="mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${isPending ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' : 'text-slate-400'}">
-                ${escapeHtml(queueLabel)}
-              </span>
-            </div>
-
-            <!-- Step 3 -->
-            <div class="relative z-10 flex flex-col items-center w-1/3 text-center">
-              <div class="w-8 h-8 rounded-full ${step3Circle} flex items-center justify-center text-xs shadow-sm">
-                <i class="fa-solid ${isApproved ? 'fa-check-double' : (isRejected ? 'fa-triangle-exclamation' : 'fa-key')}"></i>
-              </div>
-              <span class="mt-1.5 text-[11px] font-bold ${isApproved ? 'text-emerald-700 dark:text-emerald-400' : (isRejected ? 'text-rose-600' : 'text-slate-400')}">
-                3. เปิดสิทธิ์ PRS
-              </span>
-              <span class="text-[10px] text-slate-400">${isApproved ? 'พร้อมเข้าใช้งาน' : (isRejected ? 'รอดำเนินการแก้ไข' : 'รอผลการเปิดสิทธิ์')}</span>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // 6. NEW FEATURE 7: SMART STEP-COPY (COPY ทีละขั้นในหน้า Admin)
+    // 5. SMART STEP-COPY (COPY ทีละขั้นในหน้า Admin)
     // =========================================================================
 
     function getStepCopyMeta(stepIndex) {
@@ -1146,12 +1022,6 @@
       const req = allRequests.find(r => r.requestId === reqId);
       if (!req) return;
       openApprovalSlipModal(req, false);
-    }
-
-    function openSlipFromStatus(reqId) {
-      const req = statusItemsCache[reqId];
-      if (!req) return;
-      openApprovalSlipModal(req, true);
     }
 
     async function openApprovalSlipModal(item, maskLastname = false) {
@@ -1812,7 +1682,6 @@
 
       const links = [
         { label: 'หน้าฟอร์มขอสิทธิ์', tab: 'request', icon: 'fa-file-signature' },
-        { label: 'หน้าตรวจสอบสถานะ (13 หลัก)', tab: 'status', icon: 'fa-magnifying-glass' },
         { label: 'หน้าคู่มือ 10 ระดับสิทธิ์', tab: 'guide', icon: 'fa-book-open' },
         { label: 'หน้าสำหรับ Admin (ล็อกอิน)', tab: 'admin', icon: 'fa-user-shield' }
       ];
@@ -1984,86 +1853,6 @@
       } finally {
         btn.disabled = false;
         btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>ส่งคำขอสิทธิ์</span>';
-      }
-    }
-
-    async function checkStatus(e) {
-      if (e) e.preventDefault();
-      const cid = cleanNumericInput(document.getElementById('status-cid').value, 13);
-      if (cid.length !== 13) return showToast('กรุณากรอกเลขบัตรประชาชนให้ครบ 13 หลัก', 'error');
-
-      const container = document.getElementById('status-results');
-      container.innerHTML = `<div class="text-center py-8 text-slate-400"><i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i><p class="text-xs">กำลังค้นหาข้อมูลและตรวจสอบลำดับคิว...</p></div>`;
-
-      try {
-        const result = await callAPI({ action: 'checkStatus', citizenId: cid });
-        if (result.status === 'success' && result.data && result.data.length > 0) {
-          statusItemsCache = {};
-          container.innerHTML = result.data.map(item => {
-            statusItemsCache[item.requestId] = { ...item, citizenId: cid };
-            const badge = getStatusBadge(item.status);
-            const isApproved = item.status === 'อนุมัติแล้ว';
-            const isPending = item.status === 'รอดำเนินการ';
-
-            return `
-              <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700">
-                <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
-                  <div>
-                    <div class="flex items-center gap-2">
-                      <span class="text-[11px] font-mono text-slate-400">${escapeHtml(item.requestId)}</span>
-                      ${item.isArchived ? '<span class="px-2 py-0.5 rounded text-[10px] bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">Archive</span>' : ''}
-                    </div>
-                    <h3 class="font-bold text-base text-slate-800 dark:text-white">${escapeHtml(item.rank + maskName(item.fullName))}</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml((item.position || '') + ' ' + (item.unit || ''))}</p>
-                  </div>
-                  ${badge}
-                </div>
-
-                <!-- Feature 4: Visual Progress Stepper + Queue -->
-                ${buildProgressStepperHtml(item)}
-
-                <div class="bg-slate-50 dark:bg-slate-900/60 rounded-xl p-3.5 text-xs space-y-1.5">
-                  <div class="flex justify-between gap-2"><span class="text-slate-500">ระดับสิทธิ์ที่ขอ:</span><span class="font-bold text-rtp-navy dark:text-amber-300 text-right">${escapeHtml(item.roleRequested)}</span></div>
-                  <div class="flex justify-between gap-2"><span class="text-slate-500">วันที่ยื่นคำขอ:</span><span>${formatThaiDate(item.timestamp)}</span></div>
-                  ${item.approvedDate ? `<div class="flex justify-between gap-2"><span class="text-slate-500">วันที่ดำเนินการ:</span><span class="font-semibold text-emerald-600 dark:text-emerald-400">${formatThaiDate(item.approvedDate)}</span></div>` : ''}
-                  ${item.adminRemark ? `<div class="pt-1.5 border-t border-slate-200 dark:border-slate-700"><span class="text-slate-500 block">หมายเหตุจาก Admin:</span><span class="text-slate-700 dark:text-slate-200 font-medium">${escapeHtml(item.adminRemark)}</span></div>` : ''}
-                </div>
-
-                <div class="mt-4 flex flex-wrap gap-2">
-                  ${isApproved ? `
-                    <a href="${PRS_LOGIN_URL}" target="_blank" rel="noopener noreferrer"
-                       class="flex-1 min-w-[160px] py-2.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow flex items-center justify-center gap-2 transition">
-                      <i class="fa-solid fa-right-to-bracket"></i>
-                      <span>เข้าใช้งานระบบ PRS</span>
-                    </a>
-                    <button type="button" onclick="openSlipFromStatus('${escapeQuotes(item.requestId)}')"
-                            class="flex-1 min-w-[160px] py-2.5 px-3 rounded-lg bg-rtp-navy hover:bg-rtp-navyLight text-white font-bold text-xs shadow flex items-center justify-center gap-2 transition">
-                      <i class="fa-solid fa-image text-amber-300"></i>
-                      <span>บันทึกภาพใบยืนยันสิทธิ์</span>
-                    </button>
-                  ` : ''}
-                  ${isPending ? `
-                    <button type="button" onclick="openLineTemplateModal(statusItemsCache['${escapeQuotes(item.requestId)}'], false)"
-                            class="w-full py-2.5 px-3 rounded-lg bg-[#06C755] hover:bg-[#05b34c] text-white font-bold text-xs shadow flex items-center justify-center gap-2 transition">
-                      <i class="fa-brands fa-line text-base"></i>
-                      <span>คัดลอกข้อความแจ้งในกลุ่ม LINE</span>
-                    </button>
-                  ` : ''}
-                </div>
-              </div>
-            `;
-          }).join('');
-        } else {
-          container.innerHTML = `
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 text-center border border-slate-200 dark:border-slate-700">
-              <i class="fa-regular fa-folder-open text-3xl text-slate-300 mb-2"></i>
-              <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">ไม่พบประวัติการขอสิทธิ์ของเลขบัตรประชาชนนี้</p>
-              <button onclick="switchTab('request')" class="mt-3 text-xs font-bold text-rtp-navy dark:text-amber-400 hover:underline">คลิกเพื่อยื่นคำขอสิทธิ์ใหม่</button>
-            </div>
-          `;
-        }
-      } catch (err) {
-        container.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 text-rose-600 text-xs text-center">ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาลองใหม่อีกครั้ง</div>`;
       }
     }
 
