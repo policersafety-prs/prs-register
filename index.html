@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ระบบขอสิทธิ์เข้าใช้งาน PRS (อบถ.ตร.)</title>
-  
+
   <!-- Google Fonts: Sarabun -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -49,7 +49,8 @@
       border-bottom: 3px solid #F59E0B;
       color: #FBBF24;
     }
-    /* Custom Scrollbar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
@@ -58,15 +59,15 @@
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-  <!-- Toast Notification -->
-  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[70] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
 
   <!-- Top Header -->
   <header class="bg-gradient-to-r from-rtp-navy via-rtp-navyLight to-rtp-maroon text-white shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-xl bg-white/15 backdrop-blur-sm border border-amber-400/50 flex items-center justify-center shadow-inner">
+          <div class="w-12 h-12 rounded-xl bg-white/15 backdrop-blur-sm border border-amber-400/50 flex items-center justify-center shadow-inner shrink-0">
             <i class="fa-solid fa-shield-halved text-2xl text-amber-400"></i>
           </div>
           <div>
@@ -89,7 +90,7 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
+    <!-- Navigation Tabs (Deep Link Enabled) -->
     <div class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 shadow-sm">
       <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
         <nav class="flex overflow-x-auto no-scrollbar gap-1 sm:gap-4" aria-label="Tabs">
@@ -124,13 +125,13 @@
     <!-- ==================== TAB 1: REQUEST FORM ==================== -->
     <section id="section-request" class="tab-section">
       <div class="max-w-3xl mx-auto bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
-        <div class="bg-rtp-navy/5 dark:bg-slate-700/50 px-6 py-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+        <div class="bg-rtp-navy/5 dark:bg-slate-700/50 px-6 py-4 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-bold text-rtp-navy dark:text-amber-400">แบบฟอร์มขอสิทธิ์เข้าใช้งานระบบ PRS</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">กรุณากรอกข้อมูลให้ครบถ้วนเพื่อให้ Admin ดำเนินการเปิดสิทธิ์บนระบบ อบถ.ตร.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">ระบบจัดรูปแบบยศและแปลงเลขไทยเป็นอารบิกให้อัตโนมัติก่อนบันทึก</p>
           </div>
           <button onclick="switchTab('guide')" class="text-xs font-semibold text-rtp-maroon dark:text-amber-300 hover:underline">
-            <i class="fa-solid fa-circle-info mr-1"></i>ดูคำอธิบายสิทธิ์
+            <i class="fa-solid fa-circle-info mr-1"></i>ดูคำอธิบาย 10 ระดับสิทธิ์
           </button>
         </div>
 
@@ -139,11 +140,13 @@
             <div>
               <label class="block text-sm font-semibold mb-1">ยศ <span class="text-red-500">*</span></label>
               <input type="text" id="req-rank" required placeholder="เช่น ส.ต.ต., ร.ต.อ."
+                     onblur="this.value = normalizePoliceRank(this.value)"
                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm">
             </div>
             <div class="sm:col-span-2">
               <label class="block text-sm font-semibold mb-1">ชื่อ - นามสกุล <span class="text-red-500">*</span></label>
               <input type="text" id="req-fullname" required placeholder="เช่น ปภาวิน สัมพัฒนตระกูล"
+                     onblur="this.value = normalizeSpaces(this.value)"
                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm">
             </div>
           </div>
@@ -152,26 +155,31 @@
             <div>
               <label class="block text-sm font-semibold mb-1">ตำแหน่ง <span class="text-red-500">*</span></label>
               <input type="text" id="req-position" required placeholder="เช่น ผบ.หมู่(ป.), รอง สว.จร."
+                     onblur="this.value = normalizeSpaces(this.value)"
                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm">
             </div>
             <div>
               <label class="block text-sm font-semibold mb-1">สังกัด (สน./สภ./บก./บช.) <span class="text-red-500">*</span></label>
               <input type="text" id="req-unit" required placeholder="เช่น สภ.ไม้รูด"
+                     onblur="this.value = normalizeSpaces(this.value)"
                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm">
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-semibold mb-1">เบอร์โทรศัพท์ (10 หลัก) <span class="text-red-500">*</span></label>
+              <label class="block text-sm font-semibold mb-1">เบอร์โทรศัพท์ (9-10 หลัก) <span class="text-red-500">*</span></label>
               <input type="tel" id="req-phone" required maxlength="10" pattern="[0-9]{9,10}" placeholder="0623891117"
-                     oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                     oninput="this.value = cleanNumericInput(this.value, 10)"
                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm font-mono">
             </div>
             <div>
-              <label class="block text-sm font-semibold mb-1">เลขบัตรประชาชน 13 หลัก <span class="text-red-500">*</span></label>
+              <label class="block text-sm font-semibold mb-1 flex items-center justify-between">
+                <span>เลขบัตรประชาชน 13 หลัก <span class="text-red-500">*</span></span>
+                <span id="req-cid-status" class="text-[11px] font-normal"></span>
+              </label>
               <input type="text" id="req-cid" required maxlength="13" pattern="[0-9]{13}" placeholder="1219800345937"
-                     oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                     oninput="this.value = cleanNumericInput(this.value, 13); updateCidHint('req-cid', 'req-cid-status')"
                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm font-mono">
             </div>
           </div>
@@ -186,12 +194,13 @@
 
           <div>
             <label class="block text-sm font-semibold mb-1">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
-            <textarea id="req-remark" rows="2" placeholder="ระบุเหตุผลการขอสิทธิ์ หรือข้อมูลเพิ่มเติมสำหรับ Admin"
+            <textarea id="req-remark" rows="2" placeholder="ระบุเหตุผลการขอสิทธิ์ ย้ายสังกัด หรือข้อมูลเพิ่มเติมสำหรับ Admin"
                       class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm"></textarea>
           </div>
 
           <div class="pt-2 flex items-center justify-end gap-3">
-            <button type="reset" class="px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <button type="reset" onclick="document.getElementById('req-cid-status').innerHTML=''"
+                    class="px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-700 transition">
               ล้างข้อมูล
             </button>
             <button type="submit" id="btn-submit-req"
@@ -209,14 +218,14 @@
       <div class="max-w-2xl mx-auto space-y-6">
         <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
           <h2 class="text-lg font-bold text-rtp-navy dark:text-amber-400 mb-1">ตรวจสอบสถานะการขอสิทธิ์</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">กรอกเลขบัตรประจำตัวประชาชน 13 หลัก เพื่อดูผลการดำเนินการจาก Admin</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">กรอกเลขบัตรประจำตัวประชาชน 13 หลัก (รองรับข้อมูลปัจจุบันและข้อมูลที่จัดเก็บตามหลัก PDPA)</p>
 
           <form onsubmit="checkStatus(event)" class="flex flex-col sm:flex-row gap-3">
             <div class="relative flex-1">
               <i class="fa-solid fa-id-card absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
               <input type="text" id="status-cid" required maxlength="13" pattern="[0-9]{13}"
                      placeholder="กรอกเลขบัตรประชาชน 13 หลัก"
-                     oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                     oninput="this.value = cleanNumericInput(this.value, 13)"
                      class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none font-mono text-sm">
             </div>
             <button type="submit" id="btn-check-status"
@@ -248,15 +257,15 @@
 
     <!-- ==================== TAB 4: ADMIN DASHBOARD ==================== -->
     <section id="section-admin" class="tab-section hidden">
-      
+
       <!-- Admin Login Gate -->
       <div id="admin-login-box" class="max-w-md mx-auto bg-white dark:bg-slate-800 rounded-2xl shadow-md border border-slate-200 dark:border-slate-700 p-8 text-center">
         <div class="w-16 h-16 mx-auto rounded-full bg-rtp-maroon/10 dark:bg-rose-900/30 flex items-center justify-center mb-4">
           <i class="fa-solid fa-lock text-2xl text-rtp-maroon dark:text-rose-400"></i>
         </div>
         <h2 class="text-lg font-bold mb-1">เข้าสู่ระบบผู้ดูแล (Admin)</h2>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">กรุณาระบุรหัสผ่านเพื่อจัดการคำขอสิทธิ์และใช้งาน Smart Paste</p>
-        
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">กรุณาระบุชื่อและรหัสผ่านเพื่อจัดการคำขอสิทธิ์และใช้งานเครื่องมือคณะทำงาน</p>
+
         <form onsubmit="adminLogin(event)" class="space-y-4 text-left">
           <div>
             <label class="block text-xs font-semibold mb-1">ชื่อผู้ดำเนินการ (Admin Name)</label>
@@ -277,10 +286,10 @@
 
       <!-- Admin Main Panel -->
       <div id="admin-panel" class="hidden space-y-6">
-        
+
         <!-- Admin Top Bar -->
         <div class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2">
             <span class="px-3 py-1 rounded-full bg-rtp-maroon/10 text-rtp-maroon dark:bg-rose-900/40 dark:text-rose-300 text-xs font-bold">
               <i class="fa-solid fa-user-shield mr-1"></i>Admin: <span id="display-admin-name">-</span>
             </span>
@@ -294,7 +303,12 @@
             <button onclick="toggleSmartPaste()"
                     class="px-3.5 py-2 rounded-lg bg-rtp-navy hover:bg-rtp-navyLight text-white font-semibold text-xs shadow flex items-center gap-1.5 transition">
               <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
-              <span>Smart Paste (สังเคราะห์จาก LINE)</span>
+              <span>Bulk Smart Paste</span>
+            </button>
+            <button onclick="toggleAdminTools()"
+                    class="px-3.5 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-semibold text-xs shadow flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-screwdriver-wrench text-amber-300"></i>
+              <span>เครื่องมือระบบ & ลิงก์ตรง</span>
             </button>
             <button onclick="loadAdminRequests()"
                     class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
@@ -308,10 +322,62 @@
           </div>
         </div>
 
+        <!-- Admin Tools Panel (Feature 1 Deep Links + Feature 9 Notification Test + Feature 10 Backup/PDPA) -->
+        <div id="admin-tools-panel" class="hidden bg-white dark:bg-slate-800 rounded-2xl shadow-md border border-slate-200 dark:border-slate-700 overflow-hidden">
+          <div class="bg-slate-800 text-white px-5 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-screwdriver-wrench text-amber-400"></i>
+              <h3 class="font-bold text-sm">เครื่องมือคณะทำงาน: Deep Links / แจ้งเตือนสำรอง / Backup & PDPA</h3>
+            </div>
+            <button onclick="toggleAdminTools()" class="text-white/70 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="p-5 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Deep Links Copy Box -->
+            <div class="space-y-2.5">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-rtp-navy dark:text-amber-400 flex items-center gap-1.5">
+                <i class="fa-solid fa-link"></i> ลิงก์ตรงข้ามแท็บ (Deep Linking สำหรับปักหมุด/LINE Bot)
+              </h4>
+              <div id="deep-links-list" class="space-y-2"></div>
+            </div>
+
+            <!-- System Operations: Test Fallback Notifications & Run Backup/PDPA -->
+            <div class="space-y-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-rtp-navy dark:text-amber-400 flex items-center gap-1.5">
+                <i class="fa-solid fa-server"></i> ระบบแจ้งเตือนสำรอง (Telegram/GChat/Email) & PDPA Backup
+              </h4>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold">ทดสอบการแจ้งเตือนทุกช่องทาง</p>
+                    <p class="text-[11px] text-slate-500">ตรวจสอบการเชื่อมต่อ LINE, Telegram, Google Chat และ Email ตามค่าในแท็บ Config</p>
+                  </div>
+                  <button onclick="triggerTestNotifications()" id="btn-test-notify"
+                          class="px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-sm transition">
+                    <i class="fa-solid fa-bell mr-1"></i>ทดสอบแจ้งเตือน
+                  </button>
+                </div>
+                <hr class="border-slate-200 dark:border-slate-700">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold">สำรองข้อมูล Google Drive + ซ่อนเลขบัตร PDPA</p>
+                    <p class="text-[11px] text-slate-500">สร้างไฟล์ Backup และย้ายรายการที่เสร็จสิ้นเกินกำหนด (ค่าเริ่มต้น 90 วัน) ไปแท็บ Archive พร้อม Hash</p>
+                  </div>
+                  <button onclick="openConfirmModal('ยืนยันการสำรองข้อมูลและจัดเก็บตามหลัก PDPA', 'ระบบจะสร้างไฟล์สำรองฐานข้อมูลลง Google Drive และย้ายคำขอที่เสร็จสิ้นเกินกำหนดวันไปยังแท็บ Archive โดยแปลงเลขบัตรเป็นรูปแบบซ่อน (Hash)', triggerBackupAndPDPA)"
+                          id="btn-run-pdpa"
+                          class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition">
+                    <i class="fa-solid fa-shield-cat mr-1"></i>สั่งรันทันที
+                  </button>
+                </div>
+                <div id="admin-tools-result" class="hidden text-xs p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- KPI Summary Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
-            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">คำขอทั้งหมด</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">คำขอทั้งหมด (Active)</p>
             <p id="kpi-total" class="text-2xl font-bold text-rtp-navy dark:text-white mt-1">0</p>
           </div>
           <div class="bg-amber-50 dark:bg-amber-900/20 p-4 rounded-xl border border-amber-200 dark:border-amber-800/50 shadow-sm">
@@ -328,64 +394,86 @@
           </div>
         </div>
 
-        <!-- Smart Paste Panel -->
+        <!-- Feature 4 + 6: MULTI-OFFICER BULK SMART PASTE PANEL -->
         <div id="smart-paste-panel" class="hidden bg-white dark:bg-slate-800 rounded-2xl shadow-md border-2 border-rtp-navy/30 dark:border-amber-500/40 overflow-hidden">
           <div class="bg-rtp-navy text-white px-5 py-3 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
-              <h3 class="font-bold text-sm">Smart Paste: สังเคราะห์ข้อความขอสิทธิ์จาก LINE</h3>
+              <h3 class="font-bold text-sm">Bulk Smart Paste: สังเคราะห์ข้อความขอสิทธิ์จาก LINE (รองรับ 1 นาย หรือหลายคนพร้อมกัน)</h3>
             </div>
             <button onclick="toggleSmartPaste()" class="text-white/70 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
           </div>
-          <div class="p-5 grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Left: Raw Text -->
+          <div class="p-5 space-y-5">
+            <!-- Step 1: Raw Input -->
             <div class="space-y-3">
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">1. วางข้อความดิบที่ Copy มาจาก LINE</label>
-              <textarea id="sp-raw-text" rows="7" placeholder="ตัวอย่าง:
-เรียน admin ขอสิทธิ์ใช้งานระบบ prs ระดับ เจ้าหน้าที่บันทึกข้อมูล สภ.
-ส.ต.ต.ปภาวิน สัมพัฒนตระกูล
-ตำแหน่ง ผบ.หมู่(ป.)สภ.ไม้รูด
-เบอร์ 0623891117
-หมายเลขบัตรประชาชน 1219800345937"
-                        class="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm outline-none focus:ring-2 focus:ring-rtp-navy"></textarea>
-              <div class="flex gap-2">
-                <button type="button" onclick="parseLineText()"
-                        class="flex-1 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-sm shadow flex items-center justify-center gap-2 transition">
-                  <i class="fa-solid fa-microchip"></i>
-                  <span>สังเคราะห์ข้อมูลอัตโนมัติ</span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">
+                  1. วางข้อความดิบจาก LINE (ระบบแปลงเลขไทย ๑๒๓ และจัดจุดยศให้อัตโนมัติ)
+                </label>
+                <button type="button" onclick="loadBulkSampleText()"
+                        class="text-[11px] font-semibold text-rtp-navy dark:text-amber-400 hover:underline flex items-center gap-1">
+                  <i class="fa-solid fa-flask"></i> วางตัวอย่าง 3 นาย (ทดสอบเลขไทย+ยศตกจุด)
                 </button>
-                <button type="button" onclick="document.getElementById('sp-raw-text').value=''"
-                        class="px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700">
-                  ล้าง
+              </div>
+              <textarea id="sp-raw-text" rows="6" placeholder="วางข้อความขอสิทธิ์ 1 นาย หรือหลายนายเรียงข้อ (1., 2., 3. ...) จาก LINE ที่นี่..."
+                        class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-sm outline-none focus:ring-2 focus:ring-rtp-navy"></textarea>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="parseBulkLineText()"
+                        class="px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-xs sm:text-sm shadow flex items-center gap-2 transition">
+                  <i class="fa-solid fa-microchip"></i>
+                  <span>สังเคราะห์ข้อมูลอัตโนมัติ (แยกหลายรายชื่อ + ปรับรูปข้อความ)</span>
+                </button>
+                <button type="button" onclick="addEmptyBulkRow()"
+                        class="px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-1.5">
+                  <i class="fa-solid fa-plus"></i> เพิ่มแถวว่าง
+                </button>
+                <button type="button" onclick="clearBulkSmartPaste()"
+                        class="px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 text-rose-600">
+                  ล้างทั้งหมด
                 </button>
               </div>
             </div>
 
-            <!-- Right: Parsed Form -->
-            <form id="smartPasteForm" onsubmit="submitSmartPaste(event)" class="space-y-3">
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">2. ตรวจสอบข้อมูลที่สังเคราะห์ได้ และกดบันทึก</label>
-              <div class="grid grid-cols-3 gap-2">
-                <input type="text" id="sp-rank" required placeholder="ยศ" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm">
-                <input type="text" id="sp-fullname" required placeholder="ชื่อ-นามสกุล" class="col-span-2 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm">
+            <!-- Step 2: Editable Preview Table -->
+            <div id="sp-preview-wrapper" class="hidden space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="text-xs font-bold text-slate-600 dark:text-slate-300">
+                  2. ตรวจสอบและแก้ไขตารางพรีวิวก่อนบันทึก (<span id="sp-count-badge" class="text-rtp-navy dark:text-amber-400">0</span> รายการ)
+                </label>
+                <span class="text-[11px] text-slate-500">
+                  <i class="fa-solid fa-circle-check text-emerald-500"></i> เลขบัตรถูกสูตร |
+                  <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> ตรวจสอบเลขบัตรอีกครั้ง
+                </span>
               </div>
-              <div class="grid grid-cols-2 gap-2">
-                <input type="text" id="sp-position" required placeholder="ตำแหน่ง" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm">
-                <input type="text" id="sp-unit" required placeholder="สังกัด (สน./สภ.)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm">
+
+              <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                <table class="w-full text-left border-collapse min-w-[920px]">
+                  <thead>
+                    <tr class="bg-slate-100 dark:bg-slate-700/70 text-[11px] uppercase text-slate-600 dark:text-slate-300">
+                      <th class="py-2 px-2 w-10 text-center">#</th>
+                      <th class="py-2 px-2 w-24">ยศ</th>
+                      <th class="py-2 px-2 w-40">ชื่อ-นามสกุล</th>
+                      <th class="py-2 px-2 w-32">ตำแหน่ง</th>
+                      <th class="py-2 px-2 w-32">สังกัด</th>
+                      <th class="py-2 px-2 w-28">เบอร์โทร</th>
+                      <th class="py-2 px-2 w-40">เลขบัตร 13 หลัก</th>
+                      <th class="py-2 px-2 w-44">ระดับสิทธิ์</th>
+                      <th class="py-2 px-2 w-32">หมายเหตุ</th>
+                      <th class="py-2 px-2 w-10 text-center">ลบ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sp-preview-tbody" class="divide-y divide-slate-200 dark:divide-slate-700 text-xs"></tbody>
+                </table>
               </div>
-              <div class="grid grid-cols-2 gap-2">
-                <input type="text" id="sp-phone" required placeholder="เบอร์โทร" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm font-mono">
-                <input type="text" id="sp-cid" required maxlength="13" placeholder="เลขบัตร 13 หลัก" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm font-mono">
+
+              <div class="flex justify-end">
+                <button type="button" onclick="submitBulkSmartPaste()" id="btn-submit-bulk"
+                        class="px-6 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-md flex items-center gap-2 transition">
+                  <i class="fa-solid fa-floppy-disk"></i>
+                  <span id="btn-submit-bulk-text">บันทึกทั้งหมดลงฐานข้อมูล</span>
+                </button>
               </div>
-              <select id="sp-role" required class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm">
-                <option value="">-- เลือกระดับสิทธิ์ --</option>
-              </select>
-              <input type="text" id="sp-remark" placeholder="หมายเหตุ (ถ้ามี)" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm">
-              <button type="submit" id="btn-submit-sp"
-                      class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow flex items-center justify-center gap-2 transition">
-                <i class="fa-solid fa-floppy-disk"></i>
-                <span>บันทึกคำขอลงฐานข้อมูล</span>
-              </button>
-            </form>
+            </div>
           </div>
         </div>
 
@@ -414,7 +502,7 @@
                   <th class="py-3 px-4 font-bold">ผู้ขอสิทธิ์ (1-Click Copy)</th>
                   <th class="py-3 px-4 font-bold">ระดับสิทธิ์ / หมายเหตุ</th>
                   <th class="py-3 px-4 font-bold">สถานะ</th>
-                  <th class="py-3 px-4 font-bold text-right">จัดการ</th>
+                  <th class="py-3 px-4 font-bold text-right">จัดการ & ประวัติ</th>
                 </tr>
               </thead>
               <tbody id="admin-table-body" class="divide-y divide-slate-200 dark:divide-slate-700 text-sm">
@@ -430,12 +518,12 @@
 
   </main>
 
-  <!-- Modal: Update Status -->
+  <!-- Modal 1: Update Status -->
   <div id="status-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 dark:border-slate-700">
       <h3 class="text-lg font-bold text-rtp-navy dark:text-amber-400 mb-1">อัปเดตสถานะคำขอ</h3>
       <p id="modal-req-info" class="text-xs text-slate-500 dark:text-slate-400 mb-4"></p>
-      
+
       <input type="hidden" id="modal-req-id">
       <div class="space-y-4">
         <div>
@@ -460,43 +548,729 @@
     </div>
   </div>
 
+  <!-- Modal 2: Feature 8 - Officer History Timeline -->
+  <div id="history-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+      <div class="bg-rtp-navy text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-base font-bold flex items-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
+            <span>ประวัติการขอสิทธิ์ย้อนหลังรายบุคคล</span>
+          </h3>
+          <p id="history-modal-subtitle" class="text-xs text-amber-200/90 mt-0.5"></p>
+        </div>
+        <button onclick="closeHistoryModal()" class="text-white/70 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="history-timeline-body" class="p-6 overflow-y-auto flex-1 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="px-6 py-3 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-700 flex justify-end shrink-0">
+        <button onclick="closeHistoryModal()" class="px-4 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-bold">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Reusable Custom Confirmation Modal (No browser confirm()) -->
+  <div id="confirm-modal" class="fixed inset-0 z-[60] hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 dark:border-slate-700">
+      <h3 id="confirm-modal-title" class="text-base font-bold text-rtp-navy dark:text-amber-400 mb-2"></h3>
+      <p id="confirm-modal-desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-5"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-semibold">ยกเลิก</button>
+        <button id="confirm-modal-ok" class="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow">ยืนยันดำเนินการ</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 py-4 mt-8">
     <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 dark:text-slate-400">
       <p>ระบบขอสิทธิ์เข้าใช้งาน PRS (อบถ.ตร.) • สำนักงานตำรวจแห่งชาติ</p>
-      <p class="mt-1 opacity-75">Dev by: Pol.Capt.Watchainan B.</p>
+      <p class="mt-1 opacity-75">Dev by: Pol.Capt.Watchainan B. • Upgraded Edition (Deep Link / Bulk Paste / Normalizer / Timeline / Fallback / PDPA)</p>
     </div>
   </footer>
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    // 1. CONFIGURATION
+    // =========================================================================
+    // 1. CONFIGURATION & MASTER DATA
+    // =========================================================================
     const API_URL = 'https://script.google.com/macros/s/AKfycbz5Z5kypcgGiM6181HMWw3VLnfNEOMtMMW36vHWanGSm2NHSMP92IdwdbOaXxkPQN8NgA/exec';
     const PRS_LOGIN_URL = 'https://prs.police.go.th/login';
+    const VALID_TABS = ['request', 'status', 'guide', 'admin'];
 
-    // 10 Roles Master Data
     const ROLES_DATA = [
-      { id: 'R01', name: 'เจ้าหน้าที่ผู้บันทึกข้อมูล', group: 'ระดับปฏิบัติการ (สถานี)', desc: 'บันทึก แก้ไข และอัปเดตข้อมูลอุบัติเหตุทางถนนในเขตรับผิดชอบของ สน./สภ.', keywords: ['บันทึกข้อมูล', 'ผู้บันทึก', 'เจ้าหน้าที่บันทึก'] },
-      { id: 'R02', name: 'หัวหน้าจราจรของ สน./สภ.', group: 'ระดับปฏิบัติการ (สถานี)', desc: 'ตรวจสอบความถูกต้อง กำกับดูแล และยืนยันข้อมูลที่เจ้าหน้าที่บันทึกในระดับ สน./สภ.', keywords: ['หัวหน้าจราจร', 'สว.จร.', 'รอง ผกก.จร.'] },
+      { id: 'R01', name: 'เจ้าหน้าที่ผู้บันทึกข้อมูล', group: 'ระดับปฏิบัติการ (สถานี)', desc: 'บันทึก แก้ไข และอัปเดตข้อมูลอุบัติเหตุทางถนนในเขตรับผิดชอบของ สน./สภ.', keywords: ['บันทึกข้อมูล', 'ผู้บันทึก', 'เจ้าหน้าที่บันทึก', 'บันทึก'] },
+      { id: 'R02', name: 'หัวหน้าจราจรของ สน./สภ.', group: 'ระดับปฏิบัติการ (สถานี)', desc: 'ตรวจสอบความถูกต้อง กำกับดูแล และยืนยันข้อมูลที่เจ้าหน้าที่บันทึกในระดับ สน./สภ.', keywords: ['หัวหน้าจราจร', 'สว.จร.', 'รอง ผกก.จร.', 'หน.จร.'] },
       { id: 'R03', name: 'รอง ผบก. บก./ภ.จว.', group: 'ระดับบริหารและตรวจสอบ', desc: 'กำกับติดตาม ตรวจสอบภาพรวมสถิติ และประเมินผลการปฏิบัติระดับ บก./ภ.จว.', keywords: ['รอง ผบก', 'รองผบก'] },
-      { id: 'R04', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ กก./สถานี', group: 'ระดับดูข้อมูล (Viewer)', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุเฉพาะในเขต กก./สน./สภ. ของตน (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล กก', 'ดูข้อมูล สถานี', 'ดูข้อมูล สภ', 'ดูข้อมูล สน'] },
-      { id: 'R05', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ บก./ภ.จว.', group: 'ระดับดูข้อมูล (Viewer)', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับ บก./ภ.จว. (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล บก', 'ดูข้อมูล ภ.จว', 'ดูข้อมูล จังหวัด'] },
-      { id: 'R06', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ บช./ภ.', group: 'ระดับดูข้อมูล (Viewer)', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับ บช./ภ. (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล บช', 'ดูข้อมูล ภ.'] },
+      { id: 'R04', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ กก./สถานี', group: 'ระดับดูข้อมูล (Viewer)', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุเฉพาะในเขต กก./สน./สภ. ของตน (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล กก', 'ดูข้อมูล สถานี', 'ดูข้อมูล สภ', 'ดูข้อมูล สน', 'ดูข้อมูลระดับสถานี'] },
+      { id: 'R05', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ บก./ภ.จว.', group: 'ระดับดูข้อมูล (Viewer)', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับ บก./ภ.จว. (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล บก', 'ดูข้อมูล ภ.จว', 'ดูข้อมูล จังหวัด', 'ดูข้อมูลระดับ บก'] },
+      { id: 'R06', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ บช./ภ.', group: 'ระดับดูข้อมูล (Viewer)', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับ บช./ภ. (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล บช', 'ดูข้อมูล ภ.', 'ดูข้อมูลระดับ บช'] },
       { id: 'R07', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ ตร.', group: 'ระดับดูข้อมูล (Viewer)', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับประเทศ (ตร.) (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล ตร', 'ดูข้อมูลระดับ ตร'] },
-      { id: 'R08', name: 'ผู้ตรวจสอบข้อมูลระดับ ตร.', group: 'ระดับบริหารและตรวจสอบ', desc: 'ตรวจสอบความครบถ้วน ความถูกต้อง และคัดกรองคุณภาพข้อมูลภาพรวมระดับ ตร.', keywords: ['ผู้ตรวจสอบข้อมูล', 'ตรวจสอบระดับ ตร'] },
+      { id: 'R08', name: 'ผู้ตรวจสอบข้อมูลระดับ ตร.', group: 'ระดับบริหารและตรวจสอบ', desc: 'ตรวจสอบความครบถ้วน ความถูกต้อง และคัดกรองคุณภาพข้อมูลภาพรวมระดับ ตร.', keywords: ['ผู้ตรวจสอบข้อมูล', 'ตรวจสอบระดับ ตร', 'ตรวจสอบข้อมูล ตร'] },
       { id: 'R09', name: 'ผู้ตรวจสอบและยืนยันข้อมูลการประชุมคณะอนุฯ ระดับ บช./ภ.', group: 'ระดับบริหารและตรวจสอบ', desc: 'ตรวจสอบและกดยืนยันข้อมูลสรุปผลการประชุมคณะอนุกรรมการฯ ในระดับ บช./ภ.', keywords: ['คณะอนุ', 'ยืนยันข้อมูลการประชุม', 'ประชุมคณะอนุ'] },
-      { id: 'R10', name: 'Admin', group: 'ผู้ดูแลระบบ', desc: 'จัดการบัญชีผู้ใช้งาน อนุมัติสิทธิ์ แก้ไขโครงสร้าง และดูแลระบบทั้งหมด', keywords: ['admin', 'แอดมิน', 'ผู้ดูแลระบบ'] }
+      { id: 'R10', name: 'Admin', group: 'ผู้ดูแลระบบ', desc: 'จัดการบัญชีผู้ใช้งาน อนุมัติสิทธิ์ แก้ไขโครงสร้าง และดูแลระบบทั้งหมด', keywords: ['ระดับ admin', 'สิทธิ์ admin', 'แอดมิน', 'ผู้ดูแลระบบ'] }
     ];
 
     let adminSession = { loggedIn: false, passcode: '', name: '' };
     let allRequests = [];
+    let bulkParsedRows = [];
+    let confirmCallback = null;
 
-    // 2. INITIALIZATION
+    // =========================================================================
+    // 2. INITIALIZATION & FEATURE 1: DEEP LINKING (?tab=...)
+    // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
       populateRoleSelects();
       renderRolesGuide();
+      renderDeepLinksBox();
+      handleDeepLinkOnLoad();
     });
+
+    /**
+     * อ่านพารามิเตอร์ ?tab= และ ?cid= จาก URL เพื่อเปิดไปยังแท็บเป้าหมายทันที
+     */
+    function handleDeepLinkOnLoad() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const tabParam = (params.get('tab') || '').toLowerCase().trim();
+        const cidParam = cleanNumericInput(params.get('cid') || '', 13);
+
+        if (VALID_TABS.includes(tabParam)) {
+          switchTab(tabParam, false);
+        }
+
+        if (tabParam === 'status' && cidParam.length === 13) {
+          document.getElementById('status-cid').value = cidParam;
+          checkStatus();
+        }
+      } catch (err) {
+        console.warn('Deep link parse skipped:', err);
+      }
+    }
+
+    function switchTab(tabName, updateUrl = true) {
+      if (!VALID_TABS.includes(tabName)) tabName = 'request';
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('tab-active'));
+      document.getElementById(`section-${tabName}`).classList.remove('hidden');
+      document.getElementById(`tab-btn-${tabName}`).classList.add('tab-active');
+
+      // อัปเดตพารามิเตอร์บน URL โดยไม่รีเฟรชหน้า
+      if (updateUrl) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('tab', tabName);
+          window.history.replaceState({}, '', url.toString());
+        } catch (err) {
+          // ทำงานใน iFrame ที่ล็อก history API
+        }
+      }
+    }
+
+    function renderDeepLinksBox() {
+      let baseUrl = 'https://your-org.github.io/prs-access-request/';
+      try {
+        if (window.location.protocol.startsWith('http')) {
+          baseUrl = window.location.origin + window.location.pathname;
+        }
+      } catch (e) {}
+
+      const links = [
+        { label: 'หน้าฟอร์มขอสิทธิ์', tab: 'request', icon: 'fa-file-signature' },
+        { label: 'หน้าตรวจสอบสถานะ (13 หลัก)', tab: 'status', icon: 'fa-magnifying-glass' },
+        { label: 'หน้าคู่มือ 10 ระดับสิทธิ์', tab: 'guide', icon: 'fa-book-open' },
+        { label: 'หน้าสำหรับ Admin (ล็อกอิน)', tab: 'admin', icon: 'fa-user-shield' }
+      ];
+
+      const container = document.getElementById('deep-links-list');
+      container.innerHTML = links.map(item => {
+        const fullUrl = `${baseUrl}?tab=${item.tab}`;
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-bold flex items-center gap-1.5">
+                <i class="fa-solid ${item.icon} text-rtp-navy dark:text-amber-400"></i> ${item.label}
+              </p>
+              <p class="text-[11px] font-mono text-slate-500 truncate">${fullUrl}</p>
+            </div>
+            <button type="button" onclick="copyText('${escapeQuotes(fullUrl)}', 'ลิงก์ ${item.label}')"
+                    class="shrink-0 px-2.5 py-1.5 rounded-lg bg-rtp-navy hover:bg-rtp-navyLight text-white text-[11px] font-semibold transition">
+              <i class="fa-regular fa-copy mr-1"></i>คัดลอก
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 3. FEATURE 6: THAI TEXT & POLICE RANK NORMALIZER
+    // =========================================================================
+
+    /**
+     * แปลงเลขไทย ๐-๙ เป็นเลขอารบิก 0-9
+     */
+    function normalizeThaiDigits(str) {
+      if (!str) return '';
+      const thaiDigits = '๐๑๒๓๔๕๖๗๘๙';
+      return String(str).replace(/[๐-๙]/g, ch => String(thaiDigits.indexOf(ch)));
+    }
+
+    /**
+     * ทำความสะอาดข้อความทั่วไป: แปลงเลขไทย, แก้สระเเ -> แ, ลบอักขระล่องหนและช่องว่างเกิน
+     */
+    function normalizeThaiText(str) {
+      if (!str) return '';
+      return normalizeThaiDigits(str)
+        .replace(/[\u200B-\u200D\uFEFF]/g, '')
+        .replace(/เเ/g, 'แ')
+        .replace(/[ \t]+/g, ' ')
+        .trim();
+    }
+
+    function normalizeSpaces(str) {
+      return normalizeThaiText(str).replace(/\s+/g, ' ').trim();
+    }
+
+    function cleanNumericInput(str, maxLen) {
+      const digits = normalizeThaiDigits(str).replace(/[^0-9]/g, '');
+      return maxLen ? digits.slice(0, maxLen) : digits;
+    }
+
+    /**
+     * จัดมาตรฐานยศตำรวจไทยให้มีจุดครบถ้วน (เช่น ส.ต.ต -> ส.ต.ต., รตอ -> ร.ต.อ.)
+     */
+    function normalizePoliceRank(rawRank) {
+      if (!rawRank) return '';
+      let text = normalizeSpaces(rawRank);
+      let isFemale = false;
+      if (/\(หญิง\)|หญิง/.test(text)) {
+        isFemale = true;
+        text = text.replace(/\(หญิง\)|หญิง/g, '').trim();
+      }
+      let isActing = false;
+      if (/^ว่าที่\s*/.test(text)) {
+        isActing = true;
+        text = text.replace(/^ว่าที่\s*/, '').trim();
+      }
+
+      const compact = text.replace(/[\.\s]/g, '');
+      const rankMap = {
+        'พลตอ': 'พล.ต.อ.',
+        'พลตท': 'พล.ต.ท.',
+        'พลตต': 'พล.ต.ต.',
+        'พตอ': 'พ.ต.อ.',
+        'พตท': 'พ.ต.ท.',
+        'พตต': 'พ.ต.ต.',
+        'รตอ': 'ร.ต.อ.',
+        'รตท': 'ร.ต.ท.',
+        'รตต': 'ร.ต.ต.',
+        'ดต': 'ด.ต.',
+        'จสต': 'จ.ส.ต.',
+        'สตอ': 'ส.ต.อ.',
+        'สตท': 'ส.ต.ท.',
+        'สตต': 'ส.ต.ต.',
+        'นสต': 'นสต.'
+      };
+
+      let normalized = rankMap[compact] || text;
+      if (isActing) normalized = 'ว่าที่ ' + normalized;
+      if (isFemale) normalized = normalized + '(หญิง)';
+      return normalized;
+    }
+
+    /**
+     * ตรวจสอบสูตร Check Digit ของเลขบัตรประชาชนไทย 13 หลัก
+     */
+    function validateThaiCitizenId(cid) {
+      const clean = cleanNumericInput(cid, 13);
+      if (clean.length !== 13) return false;
+      let sum = 0;
+      for (let i = 0; i < 12; i++) {
+        sum += parseInt(clean.charAt(i), 10) * (13 - i);
+      }
+      const checkDigit = (11 - (sum % 11)) % 10;
+      return checkDigit === parseInt(clean.charAt(12), 10);
+    }
+
+    function updateCidHint(inputId, hintId) {
+      const val = document.getElementById(inputId).value;
+      const hint = document.getElementById(hintId);
+      if (!val) { hint.innerHTML = ''; return; }
+      if (val.length < 13) {
+        hint.innerHTML = `<span class="text-slate-400">${val.length}/13 หลัก</span>`;
+      } else if (validateThaiCitizenId(val)) {
+        hint.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-semibold"><i class="fa-solid fa-circle-check"></i> เลขบัตรถูกต้อง</span>`;
+      } else {
+        hint.innerHTML = `<span class="text-amber-600 dark:text-amber-400 font-semibold"><i class="fa-solid fa-triangle-exclamation"></i> กรุณาตรวจเลขอีกครั้ง</span>`;
+      }
+    }
+
+    // =========================================================================
+    // 4. FEATURE 4: MULTI-OFFICER BULK SMART PASTE ENGINE
+    // =========================================================================
+
+    function toggleSmartPaste() {
+      document.getElementById('smart-paste-panel').classList.toggle('hidden');
+    }
+
+    function toggleAdminTools() {
+      document.getElementById('admin-tools-panel').classList.toggle('hidden');
+    }
+
+    function loadBulkSampleText() {
+      document.getElementById('sp-raw-text').value =
+`เรียน admin ขอสิทธิ์ใช้งานระบบ prs ระดับ เจ้าหน้าที่บันทึกข้อมูล สภ.ไม้รูด
+1. ส.ต.ต ปภาวิน สัมพัฒนตระกูล ตำเเหน่ง ผบ.หมู่(ป.)สภ.ไม้รูด เบอร์ 062-389-1117 หมายเลขบัตรประชาชน 1-2198-00345-93-7
+2. ดต สมชาย ใจดี ตำแหน่ง ผบ.หมู่(จร.) สภ.ไม้รูด โทร ๐๘๑-๒๓๔-๕๖๗๘ เลขบัตร ๑๑๐๐๑๐๐๑๒๓๔๕๖
+3. ร.ต.อ สมศักดิ์ รักชาติ ตำแหน่ง สว.จร. สภ.ไม้รูด เบอร์ 0899998888 เลขบัตรประชาชน 3100500987654 สิทธิ์ หัวหน้าจราจรของ สน./สภ.`;
+      parseBulkLineText();
+    }
+
+    function clearBulkSmartPaste() {
+      document.getElementById('sp-raw-text').value = '';
+      bulkParsedRows = [];
+      renderBulkPreviewTable();
+    }
+
+    /**
+     * สังเคราะห์ข้อความจาก LINE รองรับทั้ง 1 นาย และหลายคนพร้อมกัน
+     */
+    function parseBulkLineText() {
+      const rawInput = document.getElementById('sp-raw-text').value;
+      if (!rawInput.trim()) return showToast('กรุณาวางข้อความจาก LINE ก่อนครับ', 'error');
+
+      const cleanedFull = normalizeThaiText(rawInput);
+
+      // แยกบริบทส่วนหัว (เช่น สังกัดหรือระดับสิทธิ์ที่เขียนรวมไว้บรรทัดแรก)
+      const headerContext = extractGlobalContext(cleanedFull);
+
+      // กลยุทธ์แยกข้อความออกเป็นบล็อกรายบุคคล
+      const blocks = splitIntoOfficerBlocks(cleanedFull);
+
+      bulkParsedRows = blocks.map(block => parseSingleOfficerBlock(block, headerContext))
+        .filter(item => item.fullName || item.citizenId || item.phone);
+
+      if (bulkParsedRows.length === 0) {
+        return showToast('ไม่พบข้อมูลเจ้าหน้าที่ในข้อความ กรุณาตรวจสอบรูปแบบข้อความ', 'error');
+      }
+
+      renderBulkPreviewTable();
+      showToast(`สังเคราะห์ข้อมูลสำเร็จ ${bulkParsedRows.length} รายการ (ปรับยศและเลขไทยอัตโนมัติแล้ว)`, 'success');
+    }
+
+    function extractGlobalContext(text) {
+      const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+      const firstTwo = lines.slice(0, 2).join(' ');
+      const defaultRole = matchRoleFromText(firstTwo) || matchRoleFromText(text) || 'เจ้าหน้าที่ผู้บันทึกข้อมูล';
+      const unitMatch = firstTwo.match(/(สน\.|สภ\.|บก\.|ภ\.จว\.|บช\.|กก\.)\s*[ก-๙0-9.\-]+?(?=\s|$|เบอร์|โทร|เลข|หมายเลข)/);
+      const defaultUnit = unitMatch ? unitMatch[0].replace(/\s+/g, '') : '';
+      return { defaultRole, defaultUnit };
+    }
+
+    function splitIntoOfficerBlocks(text) {
+      const rankHintRegex = /(?:ว่าที่\s*)?(?:พล\.?ต\.?[อทต]\.?|พ\.?ต\.?[อทต]\.?|ร\.?ต\.?[อทต]\.?|ด\.?ต\.?|จ\.?ส\.?ต\.?|ส\.?ต\.?[อทต]\.?)/;
+      const cidHintRegex = /(?:\d[\s-]*){13}/;
+
+      // กลยุทธ์ที่ 1: แยกตามเลขลำดับข้อขึ้นต้นบรรทัด (1. , 2. , 1) , 2) )
+      const numberedParts = text.split(/(?=^\s*\d{1,2}\s*[\.\)]\s*)/m).map(s => s.trim()).filter(Boolean);
+      const validNumbered = numberedParts.filter(p => /^\d{1,2}\s*[\.\)]/.test(p) && (rankHintRegex.test(p) || cidHintRegex.test(p)));
+      if (validNumbered.length >= 2) {
+        return validNumbered;
+      }
+
+      // กลยุทธ์ที่ 2: แยกตามย่อหน้าเว้นบรรทัดว่าง
+      const paraParts = text.split(/\n\s*\n+/).map(s => s.trim()).filter(Boolean);
+      const validParas = paraParts.filter(p => rankHintRegex.test(p) || cidHintRegex.test(p));
+      if (validParas.length >= 2) {
+        return validParas;
+      }
+
+      // กลยุทธ์ที่ 3: แต่ละบรรทัดมีเลขบัตร 13 หลักแยกคนละบรรทัด
+      const lines = text.split('\n').map(s => s.trim()).filter(Boolean);
+      const cidLines = lines.filter(l => cidHintRegex.test(l));
+      if (cidLines.length >= 2) {
+        return cidLines;
+      }
+
+      // กลยุทธ์ที่ 4: ข้อความสำหรับ 1 นาย
+      return [text];
+    }
+
+    function parseSingleOfficerBlock(block, context) {
+      // ลบเลขข้อนำหน้า (เช่น "1. " หรือ "2) ")
+      const cleanBlock = block.replace(/^\s*\d{1,2}\s*[\.\)]\s*/, '').trim();
+
+      // 1) เลขบัตรประชาชน 13 หลัก (รองรับมีขีด/เว้นวรรคคั่น)
+      let citizenId = '';
+      const cidFlexMatch = cleanBlock.match(/\b\d(?:[\s-]?\d){12}\b/);
+      if (cidFlexMatch) {
+        citizenId = cidFlexMatch[0].replace(/[^0-9]/g, '');
+      } else {
+        const compactDigits = cleanBlock.replace(/[- ]/g, '').match(/\d{13}/);
+        if (compactDigits) citizenId = compactDigits[0];
+      }
+
+      // 2) เบอร์โทรศัพท์ 9-10 หลัก (เลี่ยงไม่ให้ซ้ำกับเลขในบัตร 13 หลัก)
+      const withoutCid = cidFlexMatch ? cleanBlock.replace(cidFlexMatch[0], ' ') : cleanBlock;
+      let phone = '';
+      const phoneFlexMatch = withoutCid.match(/\b0[6892](?:[\s-]?\d){7,8}\b/);
+      if (phoneFlexMatch) {
+        phone = phoneFlexMatch[0].replace(/[^0-9]/g, '');
+      }
+
+      // 3) ยศและชื่อ-นามสกุล (รองรับยศตกจุด เช่น ส.ต.ต / รตอ / ดต)
+      const rankPattern = /(ว่าที่\s*)?(พล\.?ต\.?อ\.?|พล\.?ต\.?ท\.?|พล\.?ต\.?ต\.?|พ\.?ต\.?อ\.?|พ\.?ต\.?ท\.?|พ\.?ต\.?ต\.?|ร\.?ต\.?อ\.?|ร\.?ต\.?ท\.?|ร\.?ต\.?ต\.?|ด\.?ต\.?|จ\.?ส\.?ต\.?|ส\.?ต\.?อ\.?|ส\.?ต\.?ท\.?|ส\.?ต\.?ต\.?)(\s*\(หญิง\))?\s*([ก-๙]+)\s+([ก-๙]+)/;
+      const nameMatch = cleanBlock.match(rankPattern);
+      let rank = '';
+      let fullName = '';
+      if (nameMatch) {
+        const rawRank = `${nameMatch[1] || ''}${nameMatch[2] || ''}${nameMatch[3] || ''}`;
+        rank = normalizePoliceRank(rawRank);
+        fullName = `${nameMatch[4]} ${nameMatch[5]}`.trim();
+      }
+
+      // 4) สังกัด (สน./สภ./บก./ภ.จว./บช./กก.)
+      const unitMatch = cleanBlock.match(/(สน\.|สภ\.|บก\.|ภ\.จว\.|บช\.|กก\.)\s*[ก-๙0-9.\-]+?(?=\s|$|\n|เบอร์|โทร|หมายเลข|เลขบัตร|สิทธิ์|ระดับ)/);
+      const unit = unitMatch ? unitMatch[0].replace(/\s+/g, '') : (context.defaultUnit || '');
+
+      // 5) ตำแหน่ง
+      const posMatch = cleanBlock.match(/ตำแหน่ง\s*([^\n]+?)(?=\s*(?:สน\.|สภ\.|บก\.|ภ\.จว\.|บช\.|กก\.|\n|เบอร์|โทร|หมายเลข|เลขบัตร|สิทธิ์|$))/);
+      const position = posMatch ? posMatch[1].trim() : '';
+
+      // 6) ระดับสิทธิ์
+      const roleRequested = matchRoleFromText(cleanBlock) || context.defaultRole || 'เจ้าหน้าที่ผู้บันทึกข้อมูล';
+
+      return {
+        rank,
+        fullName,
+        position,
+        unit,
+        phone,
+        citizenId,
+        roleRequested,
+        userRemark: '',
+        rawMessage: cleanBlock
+      };
+    }
+
+    function matchRoleFromText(text) {
+      const lower = (text || '').toLowerCase();
+      // ตรวจสิทธิ์เฉพาะเจาะจงก่อน (หัวหน้าจราจร, รอง ผบก, คณะอนุ, ดูข้อมูล ฯลฯ) แล้วค่อย fallback เป็นบันทึกข้อมูล
+      const priorityOrder = ['R09', 'R08', 'R02', 'R03', 'R07', 'R06', 'R05', 'R04', 'R01', 'R10'];
+      for (const id of priorityOrder) {
+        const role = ROLES_DATA.find(r => r.id === id);
+        if (role && role.keywords.some(kw => lower.includes(kw.toLowerCase()))) {
+          return role.name;
+        }
+      }
+      return '';
+    }
+
+    function addEmptyBulkRow() {
+      bulkParsedRows.push({
+        rank: '', fullName: '', position: '', unit: '', phone: '', citizenId: '',
+        roleRequested: 'เจ้าหน้าที่ผู้บันทึกข้อมูล', userRemark: '', rawMessage: ''
+      });
+      renderBulkPreviewTable();
+    }
+
+    function deleteBulkRow(idx) {
+      bulkParsedRows.splice(idx, 1);
+      renderBulkPreviewTable();
+    }
+
+    function updateBulkRowField(idx, field, val) {
+      if (!bulkParsedRows[idx]) return;
+      if (field === 'rank') val = normalizePoliceRank(val);
+      if (field === 'phone') val = cleanNumericInput(val, 10);
+      if (field === 'citizenId') val = cleanNumericInput(val, 13);
+      bulkParsedRows[idx][field] = val;
+      if (field === 'citizenId' || field === 'rank') {
+        renderBulkPreviewTable();
+      }
+    }
+
+    function renderBulkPreviewTable() {
+      const wrapper = document.getElementById('sp-preview-wrapper');
+      const tbody = document.getElementById('sp-preview-tbody');
+      const badge = document.getElementById('sp-count-badge');
+      const btnText = document.getElementById('btn-submit-bulk-text');
+
+      if (bulkParsedRows.length === 0) {
+        wrapper.classList.add('hidden');
+        return;
+      }
+
+      wrapper.classList.remove('hidden');
+      badge.textContent = bulkParsedRows.length;
+      btnText.textContent = `บันทึกทั้งหมด (${bulkParsedRows.length} รายการ) ลงฐานข้อมูล`;
+
+      const roleOptionsHtml = (selected) => ROLES_DATA.map(r =>
+        `<option value="${r.name}" ${r.name === selected ? 'selected' : ''}>${r.name}</option>`
+      ).join('');
+
+      tbody.innerHTML = bulkParsedRows.map((row, idx) => {
+        const cidValid = validateThaiCitizenId(row.citizenId);
+        const cidIcon = row.citizenId.length === 13
+          ? (cidValid
+              ? '<i class="fa-solid fa-circle-check text-emerald-500" title="เลขบัตรถูกต้องตามสูตร"></i>'
+              : '<i class="fa-solid fa-triangle-exclamation text-amber-500" title="เลขบัตรไม่ตรงสูตร Checksum กรุณาตรวจสอบ"></i>')
+          : '<i class="fa-solid fa-circle-xmark text-rose-500" title="ไม่ครบ 13 หลัก"></i>';
+
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30">
+            <td class="p-2 text-center font-mono text-slate-400">${idx + 1}</td>
+            <td class="p-1.5">
+              <input type="text" value="${escapeHtml(row.rank)}" onchange="updateBulkRowField(${idx}, 'rank', this.value)"
+                     class="w-full px-2 py-1.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs">
+            </td>
+            <td class="p-1.5">
+              <input type="text" value="${escapeHtml(row.fullName)}" onchange="updateBulkRowField(${idx}, 'fullName', this.value)"
+                     class="w-full px-2 py-1.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs">
+            </td>
+            <td class="p-1.5">
+              <input type="text" value="${escapeHtml(row.position)}" onchange="updateBulkRowField(${idx}, 'position', this.value)"
+                     class="w-full px-2 py-1.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs">
+            </td>
+            <td class="p-1.5">
+              <input type="text" value="${escapeHtml(row.unit)}" onchange="updateBulkRowField(${idx}, 'unit', this.value)"
+                     class="w-full px-2 py-1.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs">
+            </td>
+            <td class="p-1.5">
+              <input type="text" value="${escapeHtml(row.phone)}" onchange="updateBulkRowField(${idx}, 'phone', this.value)"
+                     class="w-full px-2 py-1.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-mono">
+            </td>
+            <td class="p-1.5">
+              <div class="flex items-center gap-1.5">
+                <input type="text" maxlength="13" value="${escapeHtml(row.citizenId)}" onchange="updateBulkRowField(${idx}, 'citizenId', this.value)"
+                       class="w-full px-2 py-1.5 rounded border ${row.citizenId.length === 13 ? 'border-slate-300 dark:border-slate-600' : 'border-rose-400'} bg-white dark:bg-slate-900 text-xs font-mono">
+                <span class="shrink-0">${cidIcon}</span>
+              </div>
+            </td>
+            <td class="p-1.5">
+              <select onchange="updateBulkRowField(${idx}, 'roleRequested', this.value)"
+                      class="w-full px-2 py-1.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs">
+                ${roleOptionsHtml(row.roleRequested)}
+              </select>
+            </td>
+            <td class="p-1.5">
+              <input type="text" value="${escapeHtml(row.userRemark)}" placeholder="หมายเหตุ" onchange="updateBulkRowField(${idx}, 'userRemark', this.value)"
+                     class="w-full px-2 py-1.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs">
+            </td>
+            <td class="p-1.5 text-center">
+              <button type="button" onclick="deleteBulkRow(${idx})" class="text-rose-500 hover:text-rose-700 p-1" title="ลบแถวนี้">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function submitBulkSmartPaste() {
+      if (bulkParsedRows.length === 0) return;
+
+      // ตรวจสอบความครบถ้วนของเลขบัตร 13 หลักและชื่อ-สกุล
+      const invalidIdx = bulkParsedRows.findIndex(r => !r.fullName.trim() || cleanNumericInput(r.citizenId, 13).length !== 13);
+      if (invalidIdx !== -1) {
+        return showToast(`แถวที่ ${invalidIdx + 1} กรุณาระบุชื่อ-สกุลและเลขบัตร 13 หลักให้ครบถ้วน`, 'error');
+      }
+
+      const btn = document.getElementById('btn-submit-bulk');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังบันทึกชุดข้อมูล...';
+
+      const payload = {
+        action: 'createBulkRequests',
+        passcode: adminSession.passcode,
+        adminName: adminSession.name,
+        source: bulkParsedRows.length > 1 ? 'Bulk Smart Paste' : 'Smart Paste',
+        items: bulkParsedRows.map(r => ({
+          rank: normalizePoliceRank(r.rank),
+          fullName: normalizeSpaces(r.fullName),
+          position: normalizeSpaces(r.position),
+          unit: normalizeSpaces(r.unit),
+          phone: cleanNumericInput(r.phone, 10),
+          citizenId: cleanNumericInput(r.citizenId, 13),
+          roleRequested: r.roleRequested,
+          userRemark: normalizeSpaces(r.userRemark),
+          rawMessage: r.rawMessage || ''
+        }))
+      };
+
+      try {
+        const res = await callAPI(payload);
+        if (res.status === 'success') {
+          showToast(`บันทึกสำเร็จทั้งหมด ${res.count || bulkParsedRows.length} รายการ!`, 'success');
+          clearBulkSmartPaste();
+          loadAdminRequests();
+        } else {
+          showToast(res.message || 'บันทึกไม่สำเร็จ', 'error');
+        }
+      } catch (err) {
+        showToast('เชื่อมต่อ Backend ไม่สำเร็จ (กรุณาอัปเดต Code.gs เวอร์ชันใหม่)', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> <span id="btn-submit-bulk-text">บันทึกทั้งหมดลงฐานข้อมูล</span>`;
+      }
+    }
+
+    // =========================================================================
+    // 5. FEATURE 8: OFFICER HISTORY TIMELINE (ประวัติย้อนหลังรายบุคคล)
+    // =========================================================================
+
+    async function openOfficerHistory(citizenId, displayName) {
+      const modal = document.getElementById('history-modal');
+      const subtitle = document.getElementById('history-modal-subtitle');
+      const body = document.getElementById('history-timeline-body');
+
+      subtitle.textContent = `${displayName} • เลขบัตรประชาชน: ${citizenId}`;
+      body.innerHTML = `
+        <div class="text-center py-8 text-slate-400">
+          <i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i>
+          <p class="text-xs">กำลังดึงประวัติย้อนหลัง (รวมข้อมูลใน Archive/PDPA)...</p>
+        </div>`;
+      modal.classList.remove('hidden');
+
+      // ค้นหาจากหน่วยความจำฝั่งเว็บไว้ก่อน เผื่อกรณี Backend ยังไม่ได้อัปเดต
+      const localMatches = allRequests.filter(r => r.citizenId === citizenId);
+
+      try {
+        const res = await callAPI({
+          action: 'getOfficerHistory',
+          passcode: adminSession.passcode,
+          citizenId: citizenId
+        });
+
+        if (res.status === 'success' && Array.isArray(res.data)) {
+          renderHistoryTimeline(res.data);
+        } else {
+          renderHistoryTimeline(localMatches);
+        }
+      } catch (err) {
+        renderHistoryTimeline(localMatches);
+      }
+    }
+
+    function renderHistoryTimeline(items) {
+      const body = document.getElementById('history-timeline-body');
+      if (!items || items.length === 0) {
+        body.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs">ไม่พบประวัติรายการ</div>`;
+        return;
+      }
+
+      body.innerHTML = `
+        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+          พบประวัติการขอสิทธิ์ทั้งหมด <span class="text-rtp-navy dark:text-amber-400 font-bold">${items.length}</span> ครั้ง (เรียงจากล่าสุดไปเก่าสุด)
+        </div>
+        <div class="relative border-l-2 border-rtp-navy/30 dark:border-amber-500/40 ml-3 space-y-5 pl-6">
+          ${items.map((item, index) => {
+            const dotColor = item.status === 'อนุมัติแล้ว'
+              ? 'bg-emerald-500'
+              : (item.status === 'ไม่อนุมัติ/แก้ไขข้อมูล' ? 'bg-rose-500' : 'bg-amber-500');
+            return `
+              <div class="relative bg-slate-50 dark:bg-slate-900/60 rounded-xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm">
+                <span class="absolute -left-[33px] top-4 w-4 h-4 rounded-full ${dotColor} ring-4 ring-white dark:ring-slate-800"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-xs font-bold text-rtp-navy dark:text-amber-400">${escapeHtml(item.requestId)}</span>
+                    ${item.isArchived ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">Archive (PDPA)</span>' : ''}
+                    ${index === 0 ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">ล่าสุด</span>' : ''}
+                  </div>
+                  ${getStatusBadge(item.status)}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+                  <div><span class="text-slate-500">ยศ-ชื่อ:</span> <span class="font-semibold">${escapeHtml(item.rank + item.fullName)}</span></div>
+                  <div><span class="text-slate-500">สังกัด:</span> <span class="font-semibold text-rtp-navy dark:text-amber-300">${escapeHtml((item.position || '') + ' ' + (item.unit || '-'))}</span></div>
+                  <div class="sm:col-span-2"><span class="text-slate-500">ระดับสิทธิ์:</span> <span class="font-bold">${escapeHtml(item.roleRequested)}</span></div>
+                  <div><span class="text-slate-500">ยื่นคำขอ:</span> ${formatThaiDate(item.timestamp)}</div>
+                  <div><span class="text-slate-500">ดำเนินการ:</span> ${item.approvedDate ? formatThaiDate(item.approvedDate) + ' (' + escapeHtml(item.adminName || '-') + ')' : '-'}</div>
+                </div>
+                ${item.userRemark ? `<div class="mt-2 pt-2 border-t border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300"><strong>หมายเหตุผู้ขอ:</strong> ${escapeHtml(item.userRemark)}</div>` : ''}
+                ${item.adminRemark ? `<div class="mt-1 text-[11px] text-emerald-700 dark:text-emerald-400"><strong>หมายเหตุ Admin:</strong> ${escapeHtml(item.adminRemark)}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function closeHistoryModal() {
+      document.getElementById('history-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 6. FEATURE 9 & 10 ADMIN ACTIONS (TEST NOTIFICATIONS & PDPA BACKUP)
+    // =========================================================================
+
+    async function triggerTestNotifications() {
+      const btn = document.getElementById('btn-test-notify');
+      const resultBox = document.getElementById('admin-tools-result');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>กำลังทดสอบ...';
+
+      try {
+        const res = await callAPI({
+          action: 'testNotifications',
+          passcode: adminSession.passcode,
+          adminName: adminSession.name
+        });
+        resultBox.classList.remove('hidden');
+        if (res.status === 'success') {
+          resultBox.innerHTML = `<strong class="text-emerald-600">ผลการทดสอบแจ้งเตือน:</strong><br>${escapeHtml(res.summary || 'ส่งข้อความทดสอบสำเร็จ')}`;
+          showToast('ทดสอบการแจ้งเตือนเรียบร้อยแล้ว', 'success');
+        } else {
+          resultBox.innerHTML = `<span class="text-rose-600">${escapeHtml(res.message || 'ไม่สามารถทดสอบได้')}</span>`;
+          showToast(res.message || 'ทดสอบไม่สำเร็จ', 'error');
+        }
+      } catch (err) {
+        showToast('เชื่อมต่อ Backend ไม่สำเร็จ', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-bell mr-1"></i>ทดสอบแจ้งเตือน';
+      }
+    }
+
+    async function triggerBackupAndPDPA() {
+      const btn = document.getElementById('btn-run-pdpa');
+      const resultBox = document.getElementById('admin-tools-result');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>กำลังรัน...';
+
+      try {
+        const res = await callAPI({
+          action: 'runBackupAndPDPA',
+          passcode: adminSession.passcode,
+          adminName: adminSession.name
+        });
+        resultBox.classList.remove('hidden');
+        if (res.status === 'success') {
+          resultBox.innerHTML = `
+            <strong class="text-emerald-600">ดำเนินการ Backup & PDPA สำเร็จ:</strong><br>
+            • ไฟล์สำรอง: ${escapeHtml(res.backupFile || '-')}<br>
+            • รายการที่ย้ายไป Archive และซ่อนเลขบัตร: <strong>${res.archivedCount || 0}</strong> รายการ
+          `;
+          showToast('สำรองข้อมูลและจัดการ PDPA เรียบร้อยแล้ว', 'success');
+          loadAdminRequests();
+        } else {
+          resultBox.innerHTML = `<span class="text-rose-600">${escapeHtml(res.message || 'ดำเนินการไม่สำเร็จ')}</span>`;
+          showToast(res.message || 'ดำเนินการไม่สำเร็จ', 'error');
+        }
+      } catch (err) {
+        showToast('เชื่อมต่อ Backend ไม่สำเร็จ', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-shield-cat mr-1"></i>สั่งรันทันที';
+      }
+    }
+
+    // =========================================================================
+    // 7. CORE FORMS, STATUS CHECK & ADMIN TABLE
+    // =========================================================================
 
     function initTheme() {
       if (localStorage.getItem('prs_theme') === 'dark') {
@@ -511,22 +1285,13 @@
       document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-sun text-amber-300' : 'fa-solid fa-moon text-amber-300';
     }
 
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
-      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('tab-active'));
-      document.getElementById(`section-${tabName}`).classList.remove('hidden');
-      document.getElementById(`tab-btn-${tabName}`).classList.add('tab-active');
-    }
-
     function populateRoleSelects() {
-      const selects = [document.getElementById('req-role'), document.getElementById('sp-role')];
-      selects.forEach(sel => {
-        ROLES_DATA.forEach(r => {
-          const opt = document.createElement('option');
-          opt.value = r.name;
-          opt.textContent = `${r.name} (${r.group})`;
-          sel.appendChild(opt);
-        });
+      const sel = document.getElementById('req-role');
+      ROLES_DATA.forEach(r => {
+        const opt = document.createElement('option');
+        opt.value = r.name;
+        opt.textContent = `${r.name} (${r.group})`;
+        sel.appendChild(opt);
       });
     }
 
@@ -543,7 +1308,7 @@
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${r.desc}</p>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700 flex justify-end">
-            <button onclick="selectRoleAndGo('${r.name}')" class="text-xs font-bold text-rtp-navy dark:text-amber-400 hover:underline flex items-center gap-1">
+            <button onclick="selectRoleAndGo('${escapeQuotes(r.name)}')" class="text-xs font-bold text-rtp-navy dark:text-amber-400 hover:underline flex items-center gap-1">
               <span>ขอสิทธิ์ระดับนี้</span>
               <i class="fa-solid fa-arrow-right"></i>
             </button>
@@ -558,7 +1323,6 @@
       showToast(`เลือกระดับสิทธิ์ "${roleName}" แล้ว`, 'info');
     }
 
-    // 3. API HELPER (Uses text/plain to prevent GAS CORS preflight issues)
     async function callAPI(payload) {
       const res = await fetch(API_URL, {
         method: 'POST',
@@ -569,7 +1333,6 @@
       return await res.json();
     }
 
-    // 4. USER REQUEST SUBMISSION
     async function submitRequestForm(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-submit-req');
@@ -579,14 +1342,14 @@
       const payload = {
         action: 'createRequest',
         source: 'Web Form',
-        rank: document.getElementById('req-rank').value.trim(),
-        fullName: document.getElementById('req-fullname').value.trim(),
-        position: document.getElementById('req-position').value.trim(),
-        unit: document.getElementById('req-unit').value.trim(),
-        phone: document.getElementById('req-phone').value.trim(),
-        citizenId: document.getElementById('req-cid').value.trim(),
+        rank: normalizePoliceRank(document.getElementById('req-rank').value),
+        fullName: normalizeSpaces(document.getElementById('req-fullname').value),
+        position: normalizeSpaces(document.getElementById('req-position').value),
+        unit: normalizeSpaces(document.getElementById('req-unit').value),
+        phone: cleanNumericInput(document.getElementById('req-phone').value, 10),
+        citizenId: cleanNumericInput(document.getElementById('req-cid').value, 13),
         roleRequested: document.getElementById('req-role').value,
-        userRemark: document.getElementById('req-remark').value.trim()
+        userRemark: normalizeSpaces(document.getElementById('req-remark').value)
       };
 
       try {
@@ -594,6 +1357,7 @@
         if (result.status === 'success') {
           showToast(`ส่งคำขอสิทธิ์สำเร็จ! รหัสคำขอ: ${result.requestId || ''}`, 'success');
           document.getElementById('requestForm').reset();
+          document.getElementById('req-cid-status').innerHTML = '';
           document.getElementById('status-cid').value = payload.citizenId;
           switchTab('status');
           checkStatus();
@@ -608,10 +1372,9 @@
       }
     }
 
-    // 5. CHECK STATUS BY 13-DIGIT CITIZEN ID
     async function checkStatus(e) {
       if (e) e.preventDefault();
-      const cid = document.getElementById('status-cid').value.trim();
+      const cid = cleanNumericInput(document.getElementById('status-cid').value, 13);
       if (cid.length !== 13) return showToast('กรุณากรอกเลขบัตรประชาชนให้ครบ 13 หลัก', 'error');
 
       const container = document.getElementById('status-results');
@@ -627,17 +1390,20 @@
               <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700">
                 <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
                   <div>
-                    <span class="text-[11px] font-mono text-slate-400">${item.requestId}</span>
-                    <h3 class="font-bold text-base text-slate-800 dark:text-white">${item.rank}${maskName(item.fullName)}</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">${item.position} ${item.unit}</p>
+                    <div class="flex items-center gap-2">
+                      <span class="text-[11px] font-mono text-slate-400">${escapeHtml(item.requestId)}</span>
+                      ${item.isArchived ? '<span class="px-2 py-0.5 rounded text-[10px] bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">Archive</span>' : ''}
+                    </div>
+                    <h3 class="font-bold text-base text-slate-800 dark:text-white">${escapeHtml(item.rank + maskName(item.fullName))}</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml((item.position || '') + ' ' + (item.unit || ''))}</p>
                   </div>
                   ${badge}
                 </div>
                 <div class="bg-slate-50 dark:bg-slate-900/60 rounded-xl p-3.5 text-xs space-y-1.5">
-                  <div class="flex justify-between"><span class="text-slate-500">ระดับสิทธิ์ที่ขอ:</span><span class="font-bold text-rtp-navy dark:text-amber-300">${item.roleRequested}</span></div>
-                  <div class="flex justify-between"><span class="text-slate-500">วันที่ยื่นคำขอ:</span><span>${formatThaiDate(item.timestamp)}</span></div>
-                  ${item.approvedDate ? `<div class="flex justify-between"><span class="text-slate-500">วันที่ดำเนินการ:</span><span class="font-semibold text-emerald-600 dark:text-emerald-400">${formatThaiDate(item.approvedDate)}</span></div>` : ''}
-                  ${item.adminRemark ? `<div class="pt-1.5 border-t border-slate-200 dark:border-slate-700"><span class="text-slate-500 block">หมายเหตุจาก Admin:</span><span class="text-slate-700 dark:text-slate-200 font-medium">${item.adminRemark}</span></div>` : ''}
+                  <div class="flex justify-between gap-2"><span class="text-slate-500">ระดับสิทธิ์ที่ขอ:</span><span class="font-bold text-rtp-navy dark:text-amber-300 text-right">${escapeHtml(item.roleRequested)}</span></div>
+                  <div class="flex justify-between gap-2"><span class="text-slate-500">วันที่ยื่นคำขอ:</span><span>${formatThaiDate(item.timestamp)}</span></div>
+                  ${item.approvedDate ? `<div class="flex justify-between gap-2"><span class="text-slate-500">วันที่ดำเนินการ:</span><span class="font-semibold text-emerald-600 dark:text-emerald-400">${formatThaiDate(item.approvedDate)}</span></div>` : ''}
+                  ${item.adminRemark ? `<div class="pt-1.5 border-t border-slate-200 dark:border-slate-700"><span class="text-slate-500 block">หมายเหตุจาก Admin:</span><span class="text-slate-700 dark:text-slate-200 font-medium">${escapeHtml(item.adminRemark)}</span></div>` : ''}
                 </div>
                 ${isApproved ? `
                   <div class="mt-4">
@@ -665,7 +1431,6 @@
       }
     }
 
-    // 6. ADMIN AUTH & DATA LOADING
     async function adminLogin(e) {
       e.preventDefault();
       const name = document.getElementById('admin-name-input').value.trim();
@@ -689,7 +1454,7 @@
           showToast(res.message || 'รหัสผ่านไม่ถูกต้อง', 'error');
         }
       } catch (err) {
-        showToast('เชื่อมต่อ Backend ไม่สำเร็จ (กรุณาตรวจสอบ Code.gs)', 'error');
+        showToast('เชื่อมต่อ Backend ไม่สำเร็จ (กรุณาตรวจสอบการ Deploy Code.gs)', 'error');
       } finally {
         btn.disabled = false;
         btn.textContent = 'เข้าสู่ระบบ Admin';
@@ -729,6 +1494,12 @@
       const search = document.getElementById('filter-search').value.toLowerCase();
       const statusFilter = document.getElementById('filter-status').value;
 
+      // นับจำนวนคำขอต่อเลขบัตร 13 หลัก เพื่อแสดงป้ายแจ้งเตือนหากมีหลายประวัติ
+      const cidCounts = {};
+      allRequests.forEach(r => {
+        if (r.citizenId) cidCounts[r.citizenId] = (cidCounts[r.citizenId] || 0) + 1;
+      });
+
       const filtered = allRequests.filter(r => {
         const matchStatus = statusFilter === 'ALL' || r.status === statusFilter;
         const text = `${r.requestId} ${r.rank} ${r.fullName} ${r.position} ${r.unit} ${r.phone} ${r.citizenId} ${r.roleRequested}`.toLowerCase();
@@ -741,134 +1512,64 @@
         return;
       }
 
-      tbody.innerHTML = filtered.map(r => `
-        <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition">
-          <td class="py-3.5 px-4 align-top whitespace-nowrap">
-            <div class="font-mono text-xs font-bold text-rtp-navy dark:text-amber-400">${r.requestId}</div>
-            <div class="text-[11px] text-slate-500">${formatThaiDate(r.timestamp)}</div>
-            <span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">${r.source || 'Web'}</span>
-          </td>
-          <td class="py-3.5 px-4 align-top">
-            <div class="flex items-center gap-1.5">
-              <span class="font-bold text-slate-800 dark:text-white">${r.rank}${r.fullName}</span>
-              <button onclick="copyText('${r.rank}${r.fullName}', 'ชื่อ-สกุล')" title="คัดลอกชื่อ" class="text-slate-400 hover:text-rtp-navy dark:hover:text-amber-400"><i class="fa-regular fa-copy text-xs"></i></button>
-            </div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">${r.position} ${r.unit}</div>
-            <div class="mt-1.5 flex flex-wrap gap-2 text-xs font-mono">
-              <button onclick="copyText('${r.citizenId}', 'เลขบัตร 13 หลัก')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-slate-700 dark:text-slate-200 transition">
-                <i class="fa-regular fa-id-card text-[10px]"></i> ${r.citizenId} <i class="fa-regular fa-copy text-[10px] opacity-60"></i>
-              </button>
-              <button onclick="copyText('${r.phone}', 'เบอร์โทร')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-slate-700 dark:text-slate-200 transition">
-                <i class="fa-solid fa-phone text-[10px]"></i> ${r.phone} <i class="fa-regular fa-copy text-[10px] opacity-60"></i>
-              </button>
-            </div>
-          </td>
-          <td class="py-3.5 px-4 align-top max-w-xs">
-            <div class="text-xs font-bold text-rtp-navy dark:text-amber-300">${r.roleRequested}</div>
-            ${r.userRemark ? `<div class="text-[11px] text-slate-500 mt-1">ผู้ขอ: ${r.userRemark}</div>` : ''}
-            ${r.adminRemark ? `<div class="text-[11px] text-emerald-700 dark:text-emerald-400 mt-1">Admin: ${r.adminRemark}</div>` : ''}
-          </td>
-          <td class="py-3.5 px-4 align-top whitespace-nowrap">
-            ${getStatusBadge(r.status)}
-            ${r.approvedDate ? `<div class="text-[10px] text-slate-400 mt-1">${formatThaiDate(r.approvedDate)}<br>โดย ${r.adminName || '-'}</div>` : ''}
-          </td>
-          <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
-            <button onclick="openStatusModal('${r.requestId}')"
-                    class="px-3 py-1.5 rounded-lg bg-rtp-navy hover:bg-rtp-navyLight text-white text-xs font-semibold shadow-sm transition">
-              <i class="fa-solid fa-pen-to-square mr-1"></i>อัปเดตสถานะ
-            </button>
-          </td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = filtered.map(r => {
+        const count = cidCounts[r.citizenId] || 1;
+        const displayFullName = `${r.rank}${r.fullName}`;
+        const quickReplyText = `เรียน ${displayFullName} (${r.unit || '-'}) แอดมินดำเนินการเปิดสิทธิ์ระบบ PRS ระดับ "${r.roleRequested}" เรียบร้อยแล้ว สามารถเข้าใช้งานได้ที่ ${PRS_LOGIN_URL} ครับ`;
+
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition">
+            <td class="py-3.5 px-4 align-top whitespace-nowrap">
+              <div class="font-mono text-xs font-bold text-rtp-navy dark:text-amber-400">${escapeHtml(r.requestId)}</div>
+              <div class="text-[11px] text-slate-500">${formatThaiDate(r.timestamp)}</div>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">${escapeHtml(r.source || 'Web')}</span>
+            </td>
+            <td class="py-3.5 px-4 align-top">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-bold text-slate-800 dark:text-white">${escapeHtml(displayFullName)}</span>
+                <button onclick="copyText('${escapeQuotes(displayFullName)}', 'ชื่อ-สกุล')" title="คัดลอกชื่อ" class="text-slate-400 hover:text-rtp-navy dark:hover:text-amber-400"><i class="fa-regular fa-copy text-xs"></i></button>
+                ${count > 1 ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 text-[10px] font-bold">มีประวัติ ${count} ครั้ง</span>` : ''}
+              </div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml((r.position || '') + ' ' + (r.unit || ''))}</div>
+              <div class="mt-1.5 flex flex-wrap gap-2 text-xs font-mono">
+                <button onclick="copyText('${escapeQuotes(r.citizenId)}', 'เลขบัตร 13 หลัก')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-slate-700 dark:text-slate-200 transition">
+                  <i class="fa-regular fa-id-card text-[10px]"></i> ${escapeHtml(r.citizenId)} <i class="fa-regular fa-copy text-[10px] opacity-60"></i>
+                </button>
+                <button onclick="copyText('${escapeQuotes(r.phone)}', 'เบอร์โทร')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-slate-700 dark:text-slate-200 transition">
+                  <i class="fa-solid fa-phone text-[10px]"></i> ${escapeHtml(r.phone)} <i class="fa-regular fa-copy text-[10px] opacity-60"></i>
+                </button>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 align-top max-w-xs">
+              <div class="text-xs font-bold text-rtp-navy dark:text-amber-300">${escapeHtml(r.roleRequested)}</div>
+              ${r.userRemark ? `<div class="text-[11px] text-slate-500 mt-1">ผู้ขอ: ${escapeHtml(r.userRemark)}</div>` : ''}
+              ${r.adminRemark ? `<div class="text-[11px] text-emerald-700 dark:text-emerald-400 mt-1">Admin: ${escapeHtml(r.adminRemark)}</div>` : ''}
+            </td>
+            <td class="py-3.5 px-4 align-top whitespace-nowrap">
+              ${getStatusBadge(r.status)}
+              ${r.approvedDate ? `<div class="text-[10px] text-slate-400 mt-1">${formatThaiDate(r.approvedDate)}<br>โดย ${escapeHtml(r.adminName || '-')}</div>` : ''}
+            </td>
+            <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
+              <div class="flex items-center justify-end gap-1.5 flex-wrap">
+                <button onclick="openOfficerHistory('${escapeQuotes(r.citizenId)}', '${escapeQuotes(displayFullName)}')" title="ดูประวัติย้อนหลังรายบุคคล"
+                        class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold transition">
+                  <i class="fa-solid fa-clock-rotate-left text-rtp-navy dark:text-amber-400 mr-1"></i>ประวัติ
+                </button>
+                <button onclick="copyText('${escapeQuotes(quickReplyText)}', 'ข้อความแจ้งผล OpenChat')" title="คัดลอกข้อความแจ้งผลไปวางใน OpenChat"
+                        class="px-2.5 py-1.5 rounded-lg border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 text-xs font-semibold transition">
+                  <i class="fa-regular fa-comment-dots"></i>
+                </button>
+                <button onclick="openStatusModal('${escapeQuotes(r.requestId)}')"
+                        class="px-3 py-1.5 rounded-lg bg-rtp-navy hover:bg-rtp-navyLight text-white text-xs font-semibold shadow-sm transition">
+                  <i class="fa-solid fa-pen-to-square mr-1"></i>อัปเดต
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
-    // 7. SMART PASTE PARSER (สังเคราะห์ข้อความจาก LINE)
-    function toggleSmartPaste() {
-      document.getElementById('smart-paste-panel').classList.toggle('hidden');
-    }
-
-    function parseLineText() {
-      const raw = document.getElementById('sp-raw-text').value;
-      if (!raw.trim()) return showToast('กรุณาวางข้อความจาก LINE ก่อนครับ', 'error');
-
-      // 1) Extract 13-digit Citizen ID
-      const cidMatch = raw.replace(/[- ]/g, '').match(/\d{13}/);
-      document.getElementById('sp-cid').value = cidMatch ? cidMatch[0] : '';
-
-      // 2) Extract 9-10 digit Thai Phone Number (starts with 0)
-      const phoneMatch = raw.replace(/[- ]/g, '').match(/0[6892]\d{7,8}/);
-      document.getElementById('sp-phone').value = phoneMatch ? phoneMatch[0] : '';
-
-      // 3) Extract Police Rank & Full Name
-      const rankRegex = /(พล\.ต\.อ\.|พล\.ต\.ท\.|พล\.ต\.ต\.|พ\.ต\.อ\.|พ\.ต\.ท\.|พ\.ต\.ต\.|ร\.ต\.อ\.|ร\.ต\.ท\.|ร\.ต\.ต\.|ด\.ต\.|จ\.ส\.ต\.|ส\.ต\.อ\.|ส\.ต\.ท\.|ส\.ต\.ต\.|ว่าที่\s*ร\.ต\.ต\.|ว่าที่\s*ร\.ต\.ท\.|ว่าที่\s*ร\.ต\.อ\.)\s*([ก-๙]+)\s+([ก-๙]+)/;
-      const nameMatch = raw.match(rankRegex);
-      if (nameMatch) {
-        document.getElementById('sp-rank').value = nameMatch[1].trim();
-        document.getElementById('sp-fullname').value = `${nameMatch[2]} ${nameMatch[3]}`.trim();
-      }
-
-      // 4) Extract Unit (สน./สภ./บก./ภ.จว./บช./กก.)
-      const unitMatch = raw.match(/(สน\.|สภ\.|บก\.|ภ\.จว\.|บช\.|กก\.)[ก-๙0-9.\s]+?(?=\n|เบอร์|โทร|หมายเลข|เลขบัตร|$)/);
-      const unitStr = unitMatch ? unitMatch[0].trim() : '';
-      document.getElementById('sp-unit').value = unitStr;
-
-      // 5) Extract Position
-      const posMatch = raw.match(/ตำ[แเ]หน่ง\s*([^\n]+?)(?=\s*(?:สน\.|สภ\.|บก\.|ภ\.จว\.|บช\.|กก\.|\n|เบอร์|$))/);
-      document.getElementById('sp-position').value = posMatch ? posMatch[1].trim() : '';
-
-      // 6) Match Role from Keywords
-      const lowerRaw = raw.toLowerCase();
-      let matchedRole = '';
-      for (const r of ROLES_DATA) {
-        if (r.keywords.some(kw => lowerRaw.includes(kw.toLowerCase()))) {
-          matchedRole = r.name;
-          break;
-        }
-      }
-      document.getElementById('sp-role').value = matchedRole;
-
-      showToast('สังเคราะห์ข้อมูลเรียบร้อย กรุณาตรวจสอบก่อนบันทึก', 'success');
-    }
-
-    async function submitSmartPaste(e) {
-      e.preventDefault();
-      const btn = document.getElementById('btn-submit-sp');
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังบันทึก...';
-
-      const payload = {
-        action: 'createRequest',
-        source: 'Smart Paste',
-        rank: document.getElementById('sp-rank').value.trim(),
-        fullName: document.getElementById('sp-fullname').value.trim(),
-        position: document.getElementById('sp-position').value.trim(),
-        unit: document.getElementById('sp-unit').value.trim(),
-        phone: document.getElementById('sp-phone').value.trim(),
-        citizenId: document.getElementById('sp-cid').value.trim(),
-        roleRequested: document.getElementById('sp-role').value,
-        userRemark: document.getElementById('sp-remark').value.trim(),
-        rawMessage: document.getElementById('sp-raw-text').value.trim()
-      };
-
-      try {
-        const res = await callAPI(payload);
-        if (res.status === 'success') {
-          showToast('บันทึกคำขอจาก Smart Paste สำเร็จ!', 'success');
-          document.getElementById('smartPasteForm').reset();
-          document.getElementById('sp-raw-text').value = '';
-          loadAdminRequests();
-        } else {
-          showToast(res.message || 'บันทึกไม่สำเร็จ', 'error');
-        }
-      } catch (err) {
-        showToast('เกิดข้อผิดพลาดในการเชื่อมต่อ', 'error');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> <span>บันทึกคำขอลงฐานข้อมูล</span>';
-      }
-    }
-
-    // 8. UPDATE STATUS MODAL
     function openStatusModal(reqId) {
       const req = allRequests.find(r => r.requestId === reqId);
       if (!req) return;
@@ -914,11 +1615,44 @@
       }
     }
 
-    // 9. UTILITIES
+    // =========================================================================
+    // 8. UTILITIES (iFrame-safe Clipboard, Custom Confirm, Toast, Escaping)
+    // =========================================================================
+
     function copyText(text, label) {
-      navigator.clipboard.writeText(text).then(() => {
-        showToast(`คัดลอก${label}แล้ว: ${text}`, 'success');
-      });
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast(`คัดลอก${label}แล้ว`, 'success');
+          return;
+        }
+      } catch (e) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`คัดลอก${label}แล้ว`, 'success'));
+      }
+    }
+
+    function openConfirmModal(title, desc, onConfirm) {
+      document.getElementById('confirm-modal-title').textContent = title;
+      document.getElementById('confirm-modal-desc').textContent = desc;
+      confirmCallback = onConfirm;
+      document.getElementById('confirm-modal-ok').onclick = () => {
+        closeConfirmModal();
+        if (typeof confirmCallback === 'function') confirmCallback();
+      };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
     }
 
     function maskName(fullName) {
@@ -945,6 +1679,19 @@
       return d.toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeQuotes(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
+    }
+
     function showToast(msg, type = 'info') {
       const colors = {
         success: 'bg-emerald-600 text-white',
@@ -953,12 +1700,12 @@
       };
       const toast = document.createElement('div');
       toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 transition-all duration-300 ${colors[type]}`;
-      toast.innerHTML = `<span>${msg}</span>`;
+      toast.textContent = msg;
       document.getElementById('toast-container').appendChild(toast);
       setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-x-4');
         setTimeout(() => toast.remove(), 300);
-      }, 3000);
+      }, 3200);
     }
   </script>
 </body>
