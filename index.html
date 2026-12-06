@@ -660,10 +660,50 @@
                   class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs sm:text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">
             <i class="fa-solid fa-pen mr-1"></i>กลับไปแก้ไข
           </button>
-          <button type="button" id="btn-confirm-send-req" onclick="confirmAndSubmitRequest()"
+          <button type="button" id="btn-confirm-send-req" onclick="confirmAndSubmitRequest(false)"
                   class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition">
             <i class="fa-solid fa-paper-plane"></i>
             <span>ยืนยันข้อมูลถูกต้องและส่งคำขอ</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DUPLICATE / EXISTING REQUEST ALERT ==================== -->
+  <div id="duplicate-alert-modal" class="fixed inset-0 z-[72] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+      <div id="dup-modal-header" class="bg-amber-600 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 id="dup-modal-title" class="text-base font-bold flex items-center gap-2">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>พบประวัติการขอสิทธิ์เดิม</span>
+          </h3>
+          <p id="dup-modal-subtitle" class="text-xs text-white/90 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeDuplicateAlertModal()" class="text-white/80 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div id="dup-modal-details" class="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 p-4 space-y-2 text-xs sm:text-sm"></div>
+        <p id="dup-modal-guidance" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+        <div class="flex flex-col gap-2 pt-1">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <a id="dup-btn-prs-link" href="https://prs.police.go.th/login" target="_blank" rel="noopener noreferrer"
+               class="hidden flex-1 py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-xs sm:text-sm text-center shadow transition">
+              <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i>เข้าสู่เว็บ PRS (อบถ.ตร.)
+            </a>
+            <button type="button" onclick="closeDuplicateAlertModal()"
+                    class="flex-1 py-2.5 px-4 rounded-xl bg-rtp-navy hover:bg-rtp-navyLight text-white font-bold text-xs sm:text-sm shadow transition">
+              รับทราบ / ปิดหน้าต่าง (ไม่ส่งซ้ำ)
+            </button>
+          </div>
+          <button type="button" id="btn-force-duplicate-submit" onclick="proceedForceDuplicateSubmit()"
+                  class="w-full py-2 px-4 rounded-xl border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold text-xs transition">
+            ยืนยันส่งคำขอใหม่ (กรณีแก้ไขข้อมูลผิด / ย้ายสังกัด / เปลี่ยนระดับสิทธิ์)
           </button>
         </div>
       </div>
@@ -1070,10 +1110,10 @@
       { id: 'R01', name: 'เจ้าหน้าที่ผู้บันทึกข้อมูล', group: 'ระดับปฏิบัติการ (สถานี)', desc: 'บันทึก แก้ไข และอัปเดตข้อมูลอุบัติเหตุทางถนนในเขตรับผิดชอบของ สน./สภ.', keywords: ['บันทึกข้อมูล', 'ผู้บันทึก', 'เจ้าหน้าที่บันทึก', 'บันทึก'] },
       { id: 'R02', name: 'หัวหน้าจราจรของ สน./สภ.', group: 'ระดับปฏิบัติการ (สถานี)', desc: 'ตรวจสอบความถูกต้อง กำกับดูแล และยืนยันข้อมูลที่เจ้าหน้าที่บันทึกในระดับ สน./สภ.', keywords: ['หัวหน้าจราจร', 'สว.จร.', 'รอง ผกก.จร.', 'หน.จร.'] },
       { id: 'R03', name: 'รอง ผบก. บก./ภ.จว.', group: 'ระดับบริหารและตรวจสอบ', desc: 'กำกับติดตาม ตรวจสอบภาพรวมสถิติ และประเมินผลการปฏิบัติระดับ บก./ภ.จว.', keywords: ['รอง ผบก', 'รองผบก'] },
-      { id: 'R04', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ กก./สถานี', group: 'ระดับดูข้อมูล', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุเฉพาะในเขต กก./สน./สภ. ของตน (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล กก', 'ดูข้อมูล สถานี', 'ดูข้อมูล สภ', 'ดูข้อมูล สน', 'ดูข้อมูลระดับสถานี', 'กองกำกับการ', 'ระดับสถานี'] },
-      { id: 'R05', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ บก./ภ.จว.', group: 'ระดับดูข้อมูล', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับ บก./ภ.จว. (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล บก', 'ดูข้อมูล ภ.จว', 'ดูข้อมูล จังหวัด', 'ดูข้อมูลระดับ บก', 'กองบังคับการ', 'ระดับ บก', 'ระดับ ภ.จว'] },
-      { id: 'R06', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ บช./ภ.', group: 'ระดับดูข้อมูล', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับ บช./ภ. (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล บช', 'ดูข้อมูล ภ.', 'ดูข้อมูลระดับ บช', 'กองบัญชาการ', 'ระดับ บช'] },
-      { id: 'R07', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ ตร.', group: 'ระดับดูข้อมูล', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับประเทศ (ตร.) (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล ตร', 'ดูข้อมูลระดับ ตร', 'ระดับ ตร'] },
+      { id: 'R04', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ กก./สถานี', group: 'ระดับดูข้อมูล (Viewer)', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุเฉพาะในเขต กก./สน./สภ. ของตน (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล กก', 'ดูข้อมูล สถานี', 'ดูข้อมูล สภ', 'ดูข้อมูล สน', 'ดูข้อมูลระดับสถานี', 'กองกำกับการ', 'ระดับสถานี'] },
+      { id: 'R05', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ บก./ภ.จว.', group: 'ระดับดูข้อมูล (Viewer)', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับ บก./ภ.จว. (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล บก', 'ดูข้อมูล ภ.จว', 'ดูข้อมูล จังหวัด', 'ดูข้อมูลระดับ บก', 'กองบังคับการ', 'ระดับ บก', 'ระดับ ภ.จว'] },
+      { id: 'R06', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ บช./ภ.', group: 'ระดับดูข้อมูล (Viewer)', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับ บช./ภ. (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล บช', 'ดูข้อมูล ภ.', 'ดูข้อมูลระดับ บช', 'กองบัญชาการ', 'ระดับ บช'] },
+      { id: 'R07', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ ตร.', group: 'ระดับดูข้อมูล (Viewer)', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับประเทศ (ตร.) (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล ตร', 'ดูข้อมูลระดับ ตร', 'ระดับ ตร'] },
       { id: 'R08', name: 'ผู้ตรวจสอบข้อมูลระดับ ตร.', group: 'ระดับบริหารและตรวจสอบ', desc: 'ตรวจสอบความครบถ้วน ความถูกต้อง และคัดกรองคุณภาพข้อมูลภาพรวมระดับ ตร.', keywords: ['ผู้ตรวจสอบข้อมูล', 'ตรวจสอบระดับ ตร', 'ตรวจสอบข้อมูล ตร'] },
       { id: 'R09', name: 'ผู้ตรวจสอบและยืนยันข้อมูลการประชุมคณะอนุฯ ระดับ บช./ภ.', group: 'ระดับบริหารและตรวจสอบ', desc: 'ตรวจสอบและกดยืนยันข้อมูลสรุปผลการประชุมคณะอนุกรรมการฯ ในระดับ บช./ภ.', keywords: ['คณะอนุ', 'ยืนยันข้อมูลการประชุม', 'ประชุมคณะอนุ'] }
     ];
@@ -1082,19 +1122,19 @@
       station: [
         { title: 'บันทึกและแก้ไขข้อมูลอุบัติเหตุ', sub: 'เจ้าหน้าที่ปฏิบัติงานบันทึกข้อมูลประจำ สน./สภ.', roleId: 'R01', icon: 'fa-pen-to-square' },
         { title: 'ตรวจสอบและยืนยันข้อมูลระดับสถานี', sub: 'หัวหน้างานจราจร สน./สภ. (สว.จร. / รอง ผกก.จร.)', roleId: 'R02', icon: 'fa-user-check' },
-        { title: 'ดูรายงานและสถิติอย่างเดียว', sub: 'เรียกดูข้อมูลเฉพาะในเขต กก./สน./สภ. ของตน', roleId: 'R04', icon: 'fa-chart-column' }
+        { title: 'ดูรายงานและสถิติอย่างเดียว (Viewer)', sub: 'เรียกดูข้อมูลเฉพาะในเขต กก./สน./สภ. ของตน', roleId: 'R04', icon: 'fa-chart-column' }
       ],
       province: [
         { title: 'กำกับติดตามและบริหารระดับจังหวัด/บก.', sub: 'ผู้บังคับบัญชาระดับ รอง ผบก. บก./ภ.จว.', roleId: 'R03', icon: 'fa-user-tie' },
-        { title: 'ดูรายงานและสถิติภาพรวมจังหวัด', sub: 'เรียกดูข้อมูลภาพรวมระดับ บก./ภ.จว. อย่างเดียว', roleId: 'R05', icon: 'fa-chart-pie' }
+        { title: 'ดูรายงานและสถิติภาพรวมจังหวัด (Viewer)', sub: 'เรียกดูข้อมูลภาพรวมระดับ บก./ภ.จว. อย่างเดียว', roleId: 'R05', icon: 'fa-chart-pie' }
       ],
       region: [
         { title: 'ตรวจสอบและยืนยันข้อมูลประชุมคณะอนุฯ', sub: 'เจ้าหน้าที่ผู้รับผิดชอบยืนยันข้อมูลคณะอนุฯ ระดับ บช./ภ.', roleId: 'R09', icon: 'fa-clipboard-check' },
-        { title: 'ดูรายงานและสถิติภาพรวมภาค/บช.', sub: 'เรียกดูข้อมูลภาพรวมระดับ บช./ภ. อย่างเดียว', roleId: 'R06', icon: 'fa-chart-line' }
+        { title: 'ดูรายงานและสถิติภาพรวมภาค/บช. (Viewer)', sub: 'เรียกดูข้อมูลภาพรวมระดับ บช./ภ. อย่างเดียว', roleId: 'R06', icon: 'fa-chart-line' }
       ],
       hq: [
         { title: 'ตรวจสอบคุณภาพข้อมูลภาพรวมระดับ ตร.', sub: 'ผู้ตรวจสอบความครบถ้วนถูกต้องของข้อมูลทั้งประเทศ', roleId: 'R08', icon: 'fa-magnifying-glass-chart' },
-        { title: 'ดูรายงานและสถิติระดับประเทศ', sub: 'เรียกดูข้อมูลภาพรวมระดับ ตร. อย่างเดียว', roleId: 'R07', icon: 'fa-earth-asia' }
+        { title: 'ดูรายงานและสถิติระดับประเทศ (Viewer)', sub: 'เรียกดูข้อมูลภาพรวมระดับ ตร. อย่างเดียว', roleId: 'R07', icon: 'fa-earth-asia' }
       ]
     };
 
@@ -1399,78 +1439,27 @@
         statusEl.innerHTML = `<span class="text-amber-600 dark:text-amber-400 font-semibold"><i class="fa-solid fa-triangle-exclamation mr-0.5"></i>กรุณาตรวจเลขอีกครั้ง</span>`;
       }
     }
-
-    // =========================================================================
-    // 5. PRE-SUBMIT REVIEW MODAL & API SUBMISSION
-    // =========================================================================
-
-    function handleFormPreSubmit(e) {
-      e.preventDefault();
-      const phoneClean = cleanNumericInput(document.getElementById('req-phone').value, 10);
-      const cidClean = cleanNumericInput(document.getElementById('req-cid').value, 13);
-
-      if (phoneClean.length < 9 || phoneClean.length > 10) {
-        document.getElementById('req-phone').focus();
-        return showToast('กรุณากรอกเบอร์โทรศัพท์ให้ครบ 9–10 หลัก', 'error');
-      }
-      if (cidClean.length !== 13) {
-        document.getElementById('req-cid').focus();
-        return showToast('กรุณากรอกเลขบัตรประชาชนให้ครบ 13 หลัก', 'error');
-      }
-
-      pendingSubmitPayload = {
-        action: 'createRequest',
-        source: 'Web Form',
-        rank: normalizePoliceRank(document.getElementById('req-rank').value),
-        fullName: normalizeSpaces(document.getElementById('req-fullname').value),
-        position: normalizeSpaces(document.getElementById('req-position').value),
-        unit: normalizeSpaces(document.getElementById('req-unit').value),
-        phone: phoneClean,
-        citizenId: cidClean,
-        roleRequested: document.getElementById('req-role').value,
-        userRemark: normalizeSpaces(document.getElementById('req-remark').value)
-      };
-
-      document.getElementById('review-fullname').textContent = `${pendingSubmitPayload.rank}${pendingSubmitPayload.fullName}`;
-      document.getElementById('review-unit').textContent = `${pendingSubmitPayload.position} ${pendingSubmitPayload.unit}`;
-      document.getElementById('review-phone').textContent = formatPhoneDisplay(phoneClean);
-      document.getElementById('review-cid').textContent = formatCitizenIdDisplay(cidClean);
-      document.getElementById('review-role').textContent = pendingSubmitPayload.roleRequested;
-
-      const remarkRow = document.getElementById('review-remark-row');
-      if (pendingSubmitPayload.userRemark) {
-        document.getElementById('review-remark').textContent = pendingSubmitPayload.userRemark;
-        remarkRow.classList.remove('hidden');
-      } else {
-        remarkRow.classList.add('hidden');
-      }
-
-      const cidWarning = document.getElementById('pre-submit-cid-warning');
-      if (validateThaiCitizenId(cidClean)) {
-        cidWarning.classList.add('hidden');
-      } else {
-        cidWarning.classList.remove('hidden');
-      }
-
-      document.getElementById('pre-submit-modal').classList.remove('hidden');
-    }
-
-    function closePreSubmitModal() {
-      document.getElementById('pre-submit-modal').classList.add('hidden');
-    }
-
-    async function confirmAndSubmitRequest() {
+    async function confirmAndSubmitRequest(forceSubmit = false) {
       if (!pendingSubmitPayload) return;
-      const btn = document.getElementById('btn-confirm-send-req');
+      const btn = forceSubmit
+        ? document.getElementById('btn-force-duplicate-submit')
+        : document.getElementById('btn-confirm-send-req');
+      const originalHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังส่งคำขอ...';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังตรวจสอบและส่งคำขอ...';
+
+      const payloadToSend = { ...pendingSubmitPayload, forceSubmit: Boolean(forceSubmit) };
 
       try {
-        const result = await callAPI(pendingSubmitPayload);
-        if (result.status === 'success') {
+        const result = await callAPI(payloadToSend);
+        if (result.status === 'duplicate_pending' || result.status === 'duplicate_approved') {
           closePreSubmitModal();
+          openDuplicateAlertModal(result.status, result.existing || {});
+        } else if (result.status === 'success') {
+          closePreSubmitModal();
+          closeDuplicateAlertModal();
           showToast(`ส่งคำขอสิทธิ์สำเร็จ! รหัสคำขอ: ${result.requestId || ''}`, 'success');
-          const submittedData = { ...pendingSubmitPayload, requestId: result.requestId };
+          const submittedData = { ...payloadToSend, requestId: result.requestId };
           pendingSubmitPayload = null;
           document.getElementById('requestForm').reset();
           resetRequestFormUI();
@@ -1482,8 +1471,59 @@
         showToast('เชื่อมต่อ Backend ไม่สำเร็จ (กรุณาตรวจสอบการ Deploy Code.gs)', 'error');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>ยืนยันข้อมูลถูกต้องและส่งคำขอ</span>';
+        btn.innerHTML = originalHtml;
       }
+    }
+
+    function openDuplicateAlertModal(dupStatus, existing) {
+      const isPending = dupStatus === 'duplicate_pending';
+      const header = document.getElementById('dup-modal-header');
+      const title = document.getElementById('dup-modal-title');
+      const subtitle = document.getElementById('dup-modal-subtitle');
+      const details = document.getElementById('dup-modal-details');
+      const guidance = document.getElementById('dup-modal-guidance');
+      const prsBtn = document.getElementById('dup-btn-prs-link');
+      const forceBtn = document.getElementById('btn-force-duplicate-submit');
+
+      if (isPending) {
+        header.className = 'bg-amber-600 text-white px-6 py-4 flex items-center justify-between';
+        title.innerHTML = '<i class="fa-solid fa-hourglass-half"></i> <span>พบคำขอเดิมที่กำลังรออนุมัติอยู่แล้ว!</span>';
+        subtitle.textContent = 'เลขบัตรประชาชน 13 หลักนี้มีคำขอค้างอยู่ในคิวของทีม Admin แล้ว';
+        prsBtn.classList.add('hidden');
+        guidance.innerHTML = 'ทีม Admin ได้รับข้อมูลคำขอเดิมของท่านไว้ในระบบเรียบร้อยแล้ว <strong>ไม่จำเป็นต้องส่งคำขอซ้ำ</strong> ครับ ยกเว้นกรณีที่คำขอเดิมกรอกข้อมูลผิดพลาดและต้องการส่งแก้ไขใหม่';
+        forceBtn.textContent = 'ต้องการส่งคำขอใหม่ (กรณีคำขอเดิมกรอกข้อมูลผิด)';
+      } else {
+        header.className = 'bg-emerald-700 text-white px-6 py-4 flex items-center justify-between';
+        title.innerHTML = '<i class="fa-solid fa-user-check"></i> <span>พบประวัติเคยได้รับอนุมัติสิทธิ์ PRS แล้ว</span>';
+        subtitle.textContent = 'เลขบัตรประชาชน 13 หลักนี้เคยได้รับการเปิดสิทธิ์เข้าใช้งานระบบแล้ว';
+        prsBtn.classList.remove('hidden');
+        guidance.innerHTML = 'หากท่านยังคงปฏิบัติหน้าที่ในสังกัดและระดับสิทธิ์เดิม สามารถกดเข้าใช้งานเว็บ <strong>PRS (อบถ.ตร.)</strong> ได้ทันที แต่หาก <strong>ย้ายสังกัด หรือขอเปลี่ยนระดับสิทธิ์</strong> สามารถกดปุ่มด้านล่างเพื่อส่งคำขอใหม่ได้ครับ';
+        forceBtn.textContent = 'ยืนยันส่งคำขอใหม่ (ย้ายสังกัด / เปลี่ยนระดับสิทธิ์)';
+      }
+
+      details.innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-700">
+          <span class="font-mono font-bold text-rtp-navy dark:text-amber-400">${escapeHtml(existing.requestId || '-')}</span>
+          ${getStatusBadge(existing.status || (isPending ? 'รอดำเนินการ' : 'อนุมัติแล้ว'))}
+        </div>
+        <div class="grid grid-cols-1 gap-1.5 pt-1 text-xs">
+          <div><span class="text-slate-500">สังกัดที่ขอไว้:</span> <strong class="text-slate-800 dark:text-white">${escapeHtml(existing.unit || '-')}</strong></div>
+          <div><span class="text-slate-500">ระดับสิทธิ์:</span> <strong class="text-rtp-maroon dark:text-rose-300">${escapeHtml(existing.roleRequested || '-')}</strong></div>
+          <div><span class="text-slate-500">วันที่ยื่นคำขอเดิม:</span> ${formatThaiDate(existing.timestamp)}</div>
+          ${existing.approvedDate ? `<div><span class="text-slate-500">วันที่อนุมัติสิทธิ์:</span> <strong class="text-emerald-700 dark:text-emerald-400">${formatThaiDate(existing.approvedDate)}</strong></div>` : ''}
+          ${existing.totalCount > 1 ? `<div class="text-[11px] text-slate-500">พบประวัติการขอสิทธิ์ทั้งหมด ${existing.totalCount} ครั้ง</div>` : ''}
+        </div>
+      `;
+
+      document.getElementById('duplicate-alert-modal').classList.remove('hidden');
+    }
+
+    function closeDuplicateAlertModal() {
+      document.getElementById('duplicate-alert-modal').classList.add('hidden');
+    }
+
+    function proceedForceDuplicateSubmit() {
+      confirmAndSubmitRequest(true);
     }
 
     // =========================================================================
@@ -2612,8 +2652,18 @@
       const statusFilter = document.getElementById('filter-status').value;
 
       const cidCounts = {};
+      const pendingCidCounts = {};
+      const approvedCidSet = new Set();
       allRequests.forEach(r => {
-        if (r.citizenId) cidCounts[r.citizenId] = (cidCounts[r.citizenId] || 0) + 1;
+        if (r.citizenId) {
+          cidCounts[r.citizenId] = (cidCounts[r.citizenId] || 0) + 1;
+          if (r.status === 'รอดำเนินการ') {
+            pendingCidCounts[r.citizenId] = (pendingCidCounts[r.citizenId] || 0) + 1;
+          }
+          if (r.status === 'อนุมัติแล้ว') {
+            approvedCidSet.add(r.citizenId);
+          }
+        }
       });
 
       const filtered = allRequests.filter(r => {
@@ -2630,6 +2680,8 @@
 
       tbody.innerHTML = filtered.map(r => {
         const count = cidCounts[r.citizenId] || 1;
+        const dupPendingCount = pendingCidCounts[r.citizenId] || 0;
+        const hadApprovedBefore = r.status === 'รอดำเนินการ' && approvedCidSet.has(r.citizenId);
         const displayFullName = `${r.rank}${r.fullName}`;
         const quickReplyText = `เรียน ${displayFullName} (${r.unit || '-'}) แอดมินดำเนินการเปิดสิทธิ์ระบบ PRS ระดับ "${r.roleRequested}" เรียบร้อยแล้ว สามารถเข้าใช้งานได้ที่ ${PRS_LOGIN_URL} ครับ`;
         const stepMeta = getStepCopyMeta(stepCopyState[r.requestId] || 0);
@@ -2646,6 +2698,8 @@
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="font-bold text-slate-800 dark:text-white">${escapeHtml(displayFullName)}</span>
                 <button onclick="copyText('${escapeQuotes(displayFullName)}', 'ชื่อ-สกุล')" title="คัดลอกชื่อ" class="text-slate-400 hover:text-rtp-navy dark:hover:text-amber-400"><i class="fa-regular fa-copy text-xs"></i></button>
+                ${r.status === 'รอดำเนินการ' && dupPendingCount > 1 ? `<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 text-[10px] font-bold"><i class="fa-solid fa-triangle-exclamation mr-0.5"></i>รออนุมัติซ้ำ (${dupPendingCount})</span>` : ''}
+                ${hadApprovedBefore ? `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300 text-[10px] font-bold"><i class="fa-solid fa-user-check mr-0.5"></i>เคยได้รับสิทธิ์แล้ว</span>` : ''}
                 ${count > 1 ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 text-[10px] font-bold">มีประวัติ ${count} ครั้ง</span>` : ''}
               </div>
               <div class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml((r.position || '') + ' ' + (r.unit || ''))}</div>
