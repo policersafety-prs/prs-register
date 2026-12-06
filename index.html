@@ -107,7 +107,7 @@
           <button onclick="switchTab('guide')" id="tab-btn-guide"
                   class="tab-btn whitespace-nowrap py-3.5 px-3 sm:px-4 text-sm flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-rtp-navy dark:hover:text-amber-300 transition">
             <i class="fa-solid fa-book-open"></i>
-            <span>คู่มือ 10 ระดับสิทธิ์</span>
+            <span>คู่มือ 9 ระดับสิทธิ์</span>
           </button>
           <button onclick="switchTab('admin')" id="tab-btn-admin"
                   class="tab-btn whitespace-nowrap py-3.5 px-3 sm:px-4 text-sm flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-rtp-navy dark:hover:text-amber-300 transition ml-auto">
@@ -135,7 +135,7 @@
               <i class="fa-regular fa-circle-question mr-1"></i>วิธีใช้งาน / FAQ
             </button>
             <button type="button" onclick="switchTab('guide')" class="text-xs font-semibold text-rtp-maroon dark:text-rose-300 hover:underline">
-              <i class="fa-solid fa-circle-info mr-1"></i>10 ระดับสิทธิ์
+              <i class="fa-solid fa-circle-info mr-1"></i>9 ระดับสิทธิ์
             </button>
           </div>
         </div>
@@ -318,7 +318,7 @@
     <section id="section-guide" class="tab-section hidden">
       <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-xl font-bold text-rtp-navy dark:text-amber-400">คู่มือระดับสิทธิ์การใช้งานระบบ PRS (10 ระดับ)</h2>
+          <h2 class="text-xl font-bold text-rtp-navy dark:text-amber-400">คู่มือระดับสิทธิ์การใช้งานระบบ PRS (9 ระดับ)</h2>
           <p class="text-sm text-slate-500 dark:text-slate-400">ตรวจสอบขอบเขตอำนาจหน้าที่ของแต่ละระดับสิทธิ์ก่อนยื่นคำขอ</p>
         </div>
         <button onclick="openRoleWizard()"
@@ -728,7 +728,7 @@
             <i class="fa-solid fa-chevron-down faq-chevron transition-transform text-slate-400 text-xs"></i>
           </summary>
           <div class="px-4 pb-3.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200/60 dark:border-slate-700/60 pt-2.5 space-y-2">
-            <p>คุณสามารถใช้ <strong>ตัวช่วยเลือกระดับสิทธิ์ (ตอบ 2 คำถามสั้นๆ)</strong> เพื่อหาสิทธิ์ที่ตรงกับระดับหน่วยและหน้าที่ได้ทันที หรือเปิดอ่านคู่มือทั้ง 10 ระดับสิทธิ์</p>
+            <p>คุณสามารถใช้ <strong>ตัวช่วยเลือกระดับสิทธิ์ (ตอบ 2 คำถามสั้นๆ)</strong> เพื่อหาสิทธิ์ที่ตรงกับระดับหน่วยและหน้าที่ได้ทันที หรือเปิดอ่านคู่มือทั้ง 9 ระดับสิทธิ์</p>
             <button type="button" onclick="closeFaqModal(); openRoleWizard()"
                     class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rtp-navy hover:bg-rtp-navyLight text-white font-bold text-xs transition">
               <i class="fa-solid fa-wand-sparkles text-amber-300"></i>
@@ -1070,33 +1070,31 @@
       { id: 'R01', name: 'เจ้าหน้าที่ผู้บันทึกข้อมูล', group: 'ระดับปฏิบัติการ (สถานี)', desc: 'บันทึก แก้ไข และอัปเดตข้อมูลอุบัติเหตุทางถนนในเขตรับผิดชอบของ สน./สภ.', keywords: ['บันทึกข้อมูล', 'ผู้บันทึก', 'เจ้าหน้าที่บันทึก', 'บันทึก'] },
       { id: 'R02', name: 'หัวหน้าจราจรของ สน./สภ.', group: 'ระดับปฏิบัติการ (สถานี)', desc: 'ตรวจสอบความถูกต้อง กำกับดูแล และยืนยันข้อมูลที่เจ้าหน้าที่บันทึกในระดับ สน./สภ.', keywords: ['หัวหน้าจราจร', 'สว.จร.', 'รอง ผกก.จร.', 'หน.จร.'] },
       { id: 'R03', name: 'รอง ผบก. บก./ภ.จว.', group: 'ระดับบริหารและตรวจสอบ', desc: 'กำกับติดตาม ตรวจสอบภาพรวมสถิติ และประเมินผลการปฏิบัติระดับ บก./ภ.จว.', keywords: ['รอง ผบก', 'รองผบก'] },
-      { id: 'R04', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ กก./สถานี', group: 'ระดับดูข้อมูล (Viewer)', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุเฉพาะในเขต กก./สน./สภ. ของตน (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล กก', 'ดูข้อมูล สถานี', 'ดูข้อมูล สภ', 'ดูข้อมูล สน', 'ดูข้อมูลระดับสถานี'] },
-      { id: 'R05', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ บก./ภ.จว.', group: 'ระดับดูข้อมูล (Viewer)', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับ บก./ภ.จว. (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล บก', 'ดูข้อมูล ภ.จว', 'ดูข้อมูล จังหวัด', 'ดูข้อมูลระดับ บก'] },
-      { id: 'R06', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ บช./ภ.', group: 'ระดับดูข้อมูล (Viewer)', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับ บช./ภ. (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล บช', 'ดูข้อมูล ภ.', 'ดูข้อมูลระดับ บช'] },
-      { id: 'R07', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ ตร.', group: 'ระดับดูข้อมูล (Viewer)', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับประเทศ (ตร.) (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล ตร', 'ดูข้อมูลระดับ ตร'] },
+      { id: 'R04', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ กก./สถานี', group: 'ระดับดูข้อมูล', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุเฉพาะในเขต กก./สน./สภ. ของตน (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล กก', 'ดูข้อมูล สถานี', 'ดูข้อมูล สภ', 'ดูข้อมูล สน', 'ดูข้อมูลระดับสถานี', 'กองกำกับการ', 'ระดับสถานี'] },
+      { id: 'R05', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ บก./ภ.จว.', group: 'ระดับดูข้อมูล', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับ บก./ภ.จว. (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล บก', 'ดูข้อมูล ภ.จว', 'ดูข้อมูล จังหวัด', 'ดูข้อมูลระดับ บก', 'กองบังคับการ', 'ระดับ บก', 'ระดับ ภ.จว'] },
+      { id: 'R06', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ บช./ภ.', group: 'ระดับดูข้อมูล', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับ บช./ภ. (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล บช', 'ดูข้อมูล ภ.', 'ดูข้อมูลระดับ บช', 'กองบัญชาการ', 'ระดับ บช'] },
+      { id: 'R07', name: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ ตร.', group: 'ระดับดูข้อมูล', desc: 'เรียกดูรายงานและสถิติข้อมูลอุบัติเหตุภาพรวมระดับประเทศ (ตร.) (แก้ไขไม่ได้)', keywords: ['ดูข้อมูล ตร', 'ดูข้อมูลระดับ ตร', 'ระดับ ตร'] },
       { id: 'R08', name: 'ผู้ตรวจสอบข้อมูลระดับ ตร.', group: 'ระดับบริหารและตรวจสอบ', desc: 'ตรวจสอบความครบถ้วน ความถูกต้อง และคัดกรองคุณภาพข้อมูลภาพรวมระดับ ตร.', keywords: ['ผู้ตรวจสอบข้อมูล', 'ตรวจสอบระดับ ตร', 'ตรวจสอบข้อมูล ตร'] },
-      { id: 'R09', name: 'ผู้ตรวจสอบและยืนยันข้อมูลการประชุมคณะอนุฯ ระดับ บช./ภ.', group: 'ระดับบริหารและตรวจสอบ', desc: 'ตรวจสอบและกดยืนยันข้อมูลสรุปผลการประชุมคณะอนุกรรมการฯ ในระดับ บช./ภ.', keywords: ['คณะอนุ', 'ยืนยันข้อมูลการประชุม', 'ประชุมคณะอนุ'] },
-      { id: 'R10', name: 'Admin', group: 'ผู้ดูแลระบบ', desc: 'จัดการบัญชีผู้ใช้งาน อนุมัติสิทธิ์ แก้ไขโครงสร้าง และดูแลระบบทั้งหมด', keywords: ['ระดับ admin', 'สิทธิ์ admin', 'แอดมิน', 'ผู้ดูแลระบบ'] }
+      { id: 'R09', name: 'ผู้ตรวจสอบและยืนยันข้อมูลการประชุมคณะอนุฯ ระดับ บช./ภ.', group: 'ระดับบริหารและตรวจสอบ', desc: 'ตรวจสอบและกดยืนยันข้อมูลสรุปผลการประชุมคณะอนุกรรมการฯ ในระดับ บช./ภ.', keywords: ['คณะอนุ', 'ยืนยันข้อมูลการประชุม', 'ประชุมคณะอนุ'] }
     ];
 
     const WIZARD_TREE = {
       station: [
         { title: 'บันทึกและแก้ไขข้อมูลอุบัติเหตุ', sub: 'เจ้าหน้าที่ปฏิบัติงานบันทึกข้อมูลประจำ สน./สภ.', roleId: 'R01', icon: 'fa-pen-to-square' },
         { title: 'ตรวจสอบและยืนยันข้อมูลระดับสถานี', sub: 'หัวหน้างานจราจร สน./สภ. (สว.จร. / รอง ผกก.จร.)', roleId: 'R02', icon: 'fa-user-check' },
-        { title: 'ดูรายงานและสถิติอย่างเดียว (Viewer)', sub: 'เรียกดูข้อมูลเฉพาะในเขต กก./สน./สภ. ของตน', roleId: 'R04', icon: 'fa-chart-column' }
+        { title: 'ดูรายงานและสถิติอย่างเดียว', sub: 'เรียกดูข้อมูลเฉพาะในเขต กก./สน./สภ. ของตน', roleId: 'R04', icon: 'fa-chart-column' }
       ],
       province: [
         { title: 'กำกับติดตามและบริหารระดับจังหวัด/บก.', sub: 'ผู้บังคับบัญชาระดับ รอง ผบก. บก./ภ.จว.', roleId: 'R03', icon: 'fa-user-tie' },
-        { title: 'ดูรายงานและสถิติภาพรวมจังหวัด (Viewer)', sub: 'เรียกดูข้อมูลภาพรวมระดับ บก./ภ.จว. อย่างเดียว', roleId: 'R05', icon: 'fa-chart-pie' }
+        { title: 'ดูรายงานและสถิติภาพรวมจังหวัด', sub: 'เรียกดูข้อมูลภาพรวมระดับ บก./ภ.จว. อย่างเดียว', roleId: 'R05', icon: 'fa-chart-pie' }
       ],
       region: [
         { title: 'ตรวจสอบและยืนยันข้อมูลประชุมคณะอนุฯ', sub: 'เจ้าหน้าที่ผู้รับผิดชอบยืนยันข้อมูลคณะอนุฯ ระดับ บช./ภ.', roleId: 'R09', icon: 'fa-clipboard-check' },
-        { title: 'ดูรายงานและสถิติภาพรวมภาค/บช. (Viewer)', sub: 'เรียกดูข้อมูลภาพรวมระดับ บช./ภ. อย่างเดียว', roleId: 'R06', icon: 'fa-chart-line' }
+        { title: 'ดูรายงานและสถิติภาพรวมภาค/บช.', sub: 'เรียกดูข้อมูลภาพรวมระดับ บช./ภ. อย่างเดียว', roleId: 'R06', icon: 'fa-chart-line' }
       ],
       hq: [
         { title: 'ตรวจสอบคุณภาพข้อมูลภาพรวมระดับ ตร.', sub: 'ผู้ตรวจสอบความครบถ้วนถูกต้องของข้อมูลทั้งประเทศ', roleId: 'R08', icon: 'fa-magnifying-glass-chart' },
-        { title: 'ดูรายงานและสถิติระดับประเทศ (Viewer)', sub: 'เรียกดูข้อมูลภาพรวมระดับ ตร. อย่างเดียว', roleId: 'R07', icon: 'fa-earth-asia' },
-        { title: 'ผู้ดูแลระบบ (Admin)', sub: 'จัดการสิทธิ์และดูแลโครงสร้างระบบ PRS ทั้งหมด', roleId: 'R10', icon: 'fa-user-shield' }
+        { title: 'ดูรายงานและสถิติระดับประเทศ', sub: 'เรียกดูข้อมูลภาพรวมระดับ ตร. อย่างเดียว', roleId: 'R07', icon: 'fa-earth-asia' }
       ]
     };
 
@@ -2054,11 +2052,38 @@
     }
 
     function matchRoleFromText(text) {
-      const lower = (text || '').toLowerCase();
-      const priorityOrder = ['R09', 'R08', 'R02', 'R03', 'R07', 'R06', 'R05', 'R04', 'R01', 'R10'];
-      for (const id of priorityOrder) {
-        const role = ROLES_DATA.find(r => r.id === id);
-        if (role && role.keywords.some(kw => lower.includes(kw.toLowerCase()))) return role.name;
+      const sanitized = String(text || '').replace(
+        /(?:เรียน|ถึง|สวัสดี)\s*(?:ท่าน)?(?:เจ้าหน้าที่)?\s*(?:admin|แอดมิน|ผู้ดูแลระบบ|ผู้ดูแล)/gi,
+        ' '
+      );
+      const intentLines = sanitized
+        .split('\n')
+        .filter(line => /(?:ระดับ|สิทธิ์|สิทธิ|ขอใช้|เปิดใช้|เรื่อง)/i.test(line))
+        .join('\n');
+
+      const targets = [intentLines, sanitized].filter(Boolean);
+      const smartRules = [
+        { role: 'ผู้ตรวจสอบและยืนยันข้อมูลการประชุมคณะอนุฯ ระดับ บช./ภ.', regex: /(?:คณะอนุ|ยืนยันข้อมูลการประชุม|ประชุมคณะอนุ|อนุกรรมการ)/i },
+        { role: 'ผู้ตรวจสอบข้อมูลระดับ ตร.', regex: /(?:ผู้ตรวจสอบข้อมูล|ตรวจสอบข้อมูล\s*(?:ระดับ)?\s*ตร|ตรวจสอบ\s*ระดับ\s*ตร)/i },
+        { role: 'หัวหน้าจราจรของ สน./สภ.', regex: /(?:หัวหน้าจราจร|หน\.จร\.?)/i },
+        { role: 'รอง ผบก. บก./ภ.จว.', regex: /(?:รอง\s*ผบก\.?|รองผบก\.?)/i },
+        { role: 'เจ้าหน้าที่ผู้บันทึกข้อมูล', regex: /(?:บันทึกข้อมูล|ผู้บันทึก|เจ้าหน้าที่บันทึก|ลงข้อมูล|คีย์ข้อมูล)/i },
+        { role: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ บก./ภ.จว.', regex: /(?:ระดับ|สิทธิ์|สิทธิ|ดูข้อมูล)[^\n]{0,25}(?:กองบังคับการ|บก\.|ภ\.จว\.|จังหวัด)/i },
+        { role: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ บช./ภ.', regex: /(?:ระดับ|สิทธิ์|สิทธิ|ดูข้อมูล)[^\n]{0,25}(?:กองบัญชาการ|บช\.|ตำรวจภูธรภาค|ภาค\s*\d*|ภ\.\s*\d*)/i },
+        { role: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ กก./สถานี', regex: /(?:ระดับ|สิทธิ์|สิทธิ|ดูข้อมูล)[^\n]{0,25}(?:กองกำกับการ|กก\.|สถานี|สภ\.|สน\.)/i },
+        { role: 'เจ้าหน้าที่ตำรวจที่ดูข้อมูล ระดับ ตร.', regex: /(?:ระดับ|สิทธิ์|สิทธิ|ดูข้อมูล)[^\n]{0,25}(?:สำนักงานตำรวจแห่งชาติ|ตร\.?(?:\s|$))/i }
+      ];
+
+      for (const target of targets) {
+        for (const rule of smartRules) {
+          if (rule.regex.test(target)) return rule.role;
+        }
+        const lower = target.toLowerCase();
+        const priorityOrder = ['R09', 'R08', 'R02', 'R03', 'R07', 'R06', 'R05', 'R04', 'R01'];
+        for (const id of priorityOrder) {
+          const role = ROLES_DATA.find(r => r.id === id);
+          if (role && role.keywords.some(kw => lower.includes(kw.toLowerCase()))) return role.name;
+        }
       }
       return '';
     }
@@ -2388,7 +2413,7 @@
 
       const links = [
         { label: 'หน้าฟอร์มขอสิทธิ์', tab: 'request', icon: 'fa-file-signature' },
-        { label: 'หน้าคู่มือ 10 ระดับสิทธิ์', tab: 'guide', icon: 'fa-book-open' },
+        { label: 'หน้าคู่มือ 9 ระดับสิทธิ์', tab: 'guide', icon: 'fa-book-open' },
         { label: 'หน้าสำหรับ Admin (ล็อกอิน)', tab: 'admin', icon: 'fa-user-shield' }
       ];
 
