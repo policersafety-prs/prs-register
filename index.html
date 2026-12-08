@@ -218,7 +218,7 @@
               <i id="form-progress-icon" class="fa-solid fa-list-check text-rtp-navy dark:text-amber-400"></i>
               <span id="form-progress-label">ความคืบหน้าการกรอกข้อมูล</span>
             </span>
-            <span id="form-progress-text" class="font-bold text-rtp-navy dark:text-amber-400">กรอกครบแล้ว 0/7 ช่อง (0%)</span>
+            <span id="form-progress-text" class="font-bold text-rtp-navy dark:text-amber-400">กรอกครบแล้ว 0/8 ช่อง (0%)</span>
           </div>
           <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
             <div id="form-progress-bar" class="h-full rounded-full bg-gradient-to-r from-rtp-navy via-blue-600 to-amber-500 transition-all duration-300" style="width: 0%;"></div>
@@ -293,7 +293,7 @@
               </div>
             </div>
 
-            <!-- Position & Unit -->
+            <!-- Position & Bureau -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-sm font-semibold mb-1">ตำแหน่ง <span class="text-red-500">*</span></label>
@@ -309,19 +309,32 @@
                 </div>
               </div>
               <div>
-                <label class="block text-sm font-semibold mb-1">สังกัด (สน./สภ./บก./บช.) <span class="text-red-500">*</span></label>
-                <input type="text" id="req-unit" required placeholder="ตัวอย่าง: สภ.เมืองตัวอย่าง"
-                       oninput="updateFormProgress()"
-                       onblur="this.value = normalizeSpaces(this.value); updateFormProgress()"
-                       class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm">
-                <div class="mt-2 flex flex-wrap items-center gap-1.5">
-                  <span class="text-[11px] text-slate-500 dark:text-slate-400">เติมคำนำหน้า:</span>
-                  <button type="button" onclick="prependUnitPrefix('สภ.')" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-rtp-navy hover:text-white dark:bg-slate-700 dark:hover:bg-amber-500 dark:hover:text-slate-900 transition">สภ.</button>
-                  <button type="button" onclick="prependUnitPrefix('สน.')" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-rtp-navy hover:text-white dark:bg-slate-700 dark:hover:bg-amber-500 dark:hover:text-slate-900 transition">สน.</button>
-                  <button type="button" onclick="prependUnitPrefix('ภ.จว.')" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-rtp-navy hover:text-white dark:bg-slate-700 dark:hover:bg-amber-500 dark:hover:text-slate-900 transition">ภ.จว.</button>
-                  <button type="button" onclick="prependUnitPrefix('บก.')" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-rtp-navy hover:text-white dark:bg-slate-700 dark:hover:bg-amber-500 dark:hover:text-slate-900 transition">บก.</button>
-                  <button type="button" onclick="prependUnitPrefix('บช.')" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-rtp-navy hover:text-white dark:bg-slate-700 dark:hover:bg-amber-500 dark:hover:text-slate-900 transition">บช.</button>
-                </div>
+                <label for="req-bureau" class="block text-sm font-semibold mb-1">บช. / ภ. (กองบัญชาการ) <span class="text-red-500">*</span></label>
+                <select id="req-bureau" required onchange="updateFormProgress()"
+                        class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm">
+                  <option value="">-- กรุณาเลือก บช. / ภ. --</option>
+                </select>
+                <p class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
+                  <i class="fa-solid fa-building-shield text-rtp-navy dark:text-amber-400 mr-1"></i>เลือกกองบัญชาการหรือตำรวจภูธรภาคต้นสังกัด
+                </p>
+              </div>
+            </div>
+
+            <!-- Unit (Appendable Prefix Chips without Overwriting Existing Prefix) -->
+            <div>
+              <label class="block text-sm font-semibold mb-1">สังกัด (สน./สภ./กก./ภ.จว./บก.) <span class="text-red-500">*</span></label>
+              <input type="text" id="req-unit" required placeholder="ตัวอย่าง: สภ.เมืองตัวอย่าง ภ.จว.ตัวอย่าง"
+                     oninput="updateFormProgress()"
+                     onblur="this.value = normalizeSpaces(this.value); updateFormProgress()"
+                     class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm">
+              <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">แตะเติมหน่วย (ต่อท้ายคำที่พิมพ์ได้):</span>
+                <button type="button" onclick="appendUnitPrefix('สภ.')" class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-rtp-navy hover:text-white dark:bg-slate-700 dark:hover:bg-amber-500 dark:hover:text-slate-900 transition">สภ.</button>
+                <button type="button" onclick="appendUnitPrefix('สน.')" class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-rtp-navy hover:text-white dark:bg-slate-700 dark:hover:bg-amber-500 dark:hover:text-slate-900 transition">สน.</button>
+                <button type="button" onclick="appendUnitPrefix('กก.')" class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-rtp-navy hover:text-white dark:bg-slate-700 dark:hover:bg-amber-500 dark:hover:text-slate-900 transition">กก.</button>
+                <button type="button" onclick="appendUnitPrefix('ภ.จว.')" class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-rtp-navy hover:text-white dark:bg-slate-700 dark:hover:bg-amber-500 dark:hover:text-slate-900 transition">ภ.จว.</button>
+                <button type="button" onclick="appendUnitPrefix('บก.')" class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-rtp-navy hover:text-white dark:bg-slate-700 dark:hover:bg-amber-500 dark:hover:text-slate-900 transition">บก.</button>
+                <button type="button" onclick="appendUnitPrefix('บช.')" class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-rtp-navy hover:text-white dark:bg-slate-700 dark:hover:bg-amber-500 dark:hover:text-slate-900 transition">บช.</button>
               </div>
             </div>
           </div>
@@ -639,7 +652,7 @@
                     <tr>
                       <th class="p-2.5">ยศ</th>
                       <th class="p-2.5">ชื่อ - นามสกุล</th>
-                      <th class="p-2.5">ตำแหน่ง / สังกัด</th>
+                      <th class="p-2.5">ตำแหน่ง / สังกัด / บช.</th>
                       <th class="p-2.5">เบอร์โทร / เลขบัตร 13 หลัก</th>
                       <th class="p-2.5">ระดับสิทธิ์</th>
                       <th class="p-2.5 text-center">ลบ</th>
@@ -721,20 +734,19 @@
               <button type="button" id="pill-filter-อนุมัติแล้ว" onclick="setAdminStatusFilter('อนุมัติแล้ว')"
                       class="admin-filter-pill px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
                 <span>✅ อนุมัติแล้ว</span>
-                <span id="pill-count-approved" class="px-1.5 py-0.5 rounded-full text-[10px]">0</span>
-              </button>
-              <button type="button" id="pill-filter-ไม่อนุมัติ/แก้ไขข้อมูล" onclick="setAdminStatusFilter('ไม่อนุมัติ/แก้ไขข้อมูล')"
-                      class="admin-filter-pill px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
-                <span>❌ แก้ไข/ไม่อนุมัติ</span>
-                <span id="pill-count-rejected" class="px-1.5 py-0.5 rounded-full text-[10px]">0</span>
-              </button>
-            </div>
-
-            <!-- Search Input -->
-            <div class="relative">
-              <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-              <input type="text" id="filter-search" oninput="renderAdminTable()" placeholder="ค้นหา ชื่อ, สังกัด, เลขบัตร 13 หลัก, เบอร์โทร, รหัสคำขอ..."
-                     class="w-full pl-8 pr-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs outline-none focus:ring-2 focus:ring-rtp-navy">
+            <!-- Search Input & Bureau Filter -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="relative sm:col-span-2">
+                <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input type="text" id="filter-search" oninput="renderAdminTable()" placeholder="ค้นหา ชื่อ, สังกัด, บช., เลขบัตร 13 หลัก, เบอร์โทร, รหัสคำขอ..."
+                       class="w-full pl-8 pr-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs outline-none focus:ring-2 focus:ring-rtp-navy">
+              </div>
+              <div>
+                <select id="filter-bureau" onchange="renderAdminTable()" aria-label="กรองตาม บช."
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold outline-none focus:ring-2 focus:ring-rtp-navy">
+                  <option value="ALL">บช. ทั้งหมด</option>
+                </select>
+              </div>
             </div>
           </div>
 
@@ -745,6 +757,7 @@
                 <tr class="bg-slate-100 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300 text-xs uppercase">
                   <th class="py-3 px-4 font-bold">วัน-เวลา / รหัส</th>
                   <th class="py-3 px-4 font-bold">ผู้ขอสิทธิ์</th>
+                  <th class="py-3 px-4 font-bold">บช.</th>
                   <th class="py-3 px-4 font-bold">ระดับสิทธิ์ / หมายเหตุ</th>
                   <th class="py-3 px-4 font-bold">สถานะ / SLA</th>
                   <th class="py-3 px-4 font-bold text-right">จัดการ / ประวัติ</th>
@@ -1162,7 +1175,31 @@
     ];
 
     const POSITION_CHIPS = [
-      'ผบ.หมู่(ป.)', 'ผบ.หมู่(จร.)', 'รอง สว.จร.', 'สว.จร.', 'รอง ผกก.จร.', 'ผกก.'
+      'ผบ.หมู่(ป.)', 'ผบ.หมู่(จร.)', 'รอง สว.จร.', 'สว.จร.', 'รอง ผกก.จร.', 'ผกก.', 'รอง ผบก.'
+    ];
+
+    const BUREAUS_DATA = [
+      { value: 'บช.น.', label: 'บช.น. (กองบัญชาการตำรวจนครบาล)' },
+      { value: 'ภ.1', label: 'ภ.1 (ตำรวจภูธรภาค 1)' },
+      { value: 'ภ.2', label: 'ภ.2 (ตำรวจภูธรภาค 2)' },
+      { value: 'ภ.3', label: 'ภ.3 (ตำรวจภูธรภาค 3)' },
+      { value: 'ภ.4', label: 'ภ.4 (ตำรวจภูธรภาค 4)' },
+      { value: 'ภ.5', label: 'ภ.5 (ตำรวจภูธรภาค 5)' },
+      { value: 'ภ.6', label: 'ภ.6 (ตำรวจภูธรภาค 6)' },
+      { value: 'ภ.7', label: 'ภ.7 (ตำรวจภูธรภาค 7)' },
+      { value: 'ภ.8', label: 'ภ.8 (ตำรวจภูธรภาค 8)' },
+      { value: 'ภ.9', label: 'ภ.9 (ตำรวจภูธรภาค 9)' },
+      { value: 'บช.ก.', label: 'บช.ก. (กองบัญชาการตำรวจสอบสวนกลาง / บก.ทล.)' },
+      { value: 'บช.ทท.', label: 'บช.ทท. (กองบัญชาการตำรวจท่องเที่ยว)' },
+      { value: 'บช.ตชด.', label: 'บช.ตชด. (กองบัญชาการตำรวจตระเวนชายแดน)' },
+      { value: 'สตม.', label: 'สตม. (สำนักงานตรวจคนเข้าเมือง)' },
+      { value: 'บช.สอท.', label: 'บช.สอท. (ตำรวจสืบสวนสอบสวนอาชญากรรมทางเทคโนโลยี)' },
+      { value: 'บช.ปส.', label: 'บช.ปส. (กองบัญชาการตำรวจปราบปรามยาเสพติด)' },
+      { value: 'สพฐ.ตร.', label: 'สพฐ.ตร. (สำนักงานพิสูจน์หลักฐานตำรวจ)' },
+      { value: 'บช.ศ.', label: 'บช.ศ. (กองบัญชาการศึกษา)' },
+      { value: 'บช.ส.', label: 'บช.ส. (กองบัญชาการตำรวจสันติบาล)' },
+      { value: 'สง.ผบ.ตร. / ตร.', label: 'สง.ผบ.ตร. / ตร. (หน่วยงานขึ้นตรง ตร.)' },
+      { value: 'อื่นๆ', label: 'อื่นๆ (ระบุในช่องสังกัด)' }
     ];
 
     // Runtime State
@@ -1192,6 +1229,7 @@
       initFontScale();
       renderRankChips();
       renderPositionChips();
+      populateBureauSelects();
       populateRoleSelects();
       renderRolesGuide();
       renderDeepLinksBox();
@@ -1260,16 +1298,16 @@
 
     function initDeepLink() {
       try {
-        const params = new URLSearchParams(window.location.search);
-        const tab = (params.get('tab') || '').toLowerCase();
-        if (['request', 'status', 'guide', 'admin'].includes(tab)) {
-          switchTab(tab, false);
-        }
-        // Optional Auto-Prefill parameters (?unit=...&role=...&event=...)
+        // Optional Auto-Prefill parameters (?unit=...&bureau=...&role=...&event=...)
         const preUnit = params.get('unit');
+        const preBureau = params.get('bureau');
         const preRole = params.get('role');
         const preEvent = params.get('event');
         if (preUnit) document.getElementById('req-unit').value = preUnit;
+        if (preBureau) {
+          const foundB = BUREAUS_DATA.find(b => b.value === preBureau);
+          if (foundB) document.getElementById('req-bureau').value = foundB.value;
+        }
         if (preRole) {
           const found = ROLES_DATA.find(r => r.id.toLowerCase() === preRole.toLowerCase() || r.name === preRole);
           if (found) {
@@ -1278,7 +1316,7 @@
           }
         }
         if (preEvent) document.getElementById('req-remark').value = `[${preEvent}] `;
-        if (preUnit || preRole || preEvent) updateFormProgress();
+        if (preUnit || preBureau || preRole || preEvent) updateFormProgress();
       } catch (e) {}
     }
 
@@ -1398,12 +1436,37 @@
       renderPositionChips();
     }
 
-    function prependUnitPrefix(prefix) {
+    /**
+     * แทรกคำนำหน้าหน่วย (สภ., สน., ภ.จว. ฯลฯ) ต่อท้ายข้อความที่พิมพ์ไว้โดยไม่ทับคำนำหน้าเดิม
+     */
+    function appendUnitPrefix(prefix) {
       const input = document.getElementById('req-unit');
-      const cleaned = input.value.trim().replace(/^(สภ\.|สน\.|ภ\.จว\.|บก\.|บช\.)\s*/, '');
-      input.value = prefix + cleaned;
+      if (!input) return;
+      const trimmedEnd = input.value.replace(/\s+$/, '');
+      if (!trimmedEnd) {
+        input.value = prefix;
+      } else {
+        input.value = trimmedEnd + ' ' + prefix;
+      }
       input.focus();
+      const len = input.value.length;
+      if (input.setSelectionRange) {
+        input.setSelectionRange(len, len);
+      }
       updateFormProgress();
+    }
+
+    function populateBureauSelects() {
+      const reqSelect = document.getElementById('req-bureau');
+      if (reqSelect) {
+        reqSelect.innerHTML = '<option value="">-- กรุณาเลือก บช. / ภ. --</option>' +
+          BUREAUS_DATA.map(b => `<option value="${escapeHtml(b.value)}">${escapeHtml(b.label)}</option>`).join('');
+      }
+      const filterSelect = document.getElementById('filter-bureau');
+      if (filterSelect) {
+        filterSelect.innerHTML = '<option value="ALL">บช. ทั้งหมด</option>' +
+          BUREAUS_DATA.map(b => `<option value="${escapeHtml(b.value)}">${escapeHtml(b.value)}</option>`).join('');
+      }
     }
 
     function populateRoleSelects() {
@@ -1464,12 +1527,13 @@
       const rankOk = Boolean(document.getElementById('req-rank')?.value.trim());
       const nameOk = Boolean(document.getElementById('req-fullname')?.value.trim());
       const posOk = Boolean(document.getElementById('req-position')?.value.trim());
+      const bureauOk = Boolean(document.getElementById('req-bureau')?.value);
       const unitOk = Boolean(document.getElementById('req-unit')?.value.trim());
       const phoneOk = cleanNumericInput(document.getElementById('req-phone')?.value || '', 10).length >= 9;
       const cidOk = cleanNumericInput(document.getElementById('req-cid')?.value || '', 13).length === 13;
       const roleOk = Boolean(document.getElementById('req-role')?.value);
 
-      const checks = [rankOk, nameOk, posOk, unitOk, phoneOk, cidOk, roleOk];
+      const checks = [rankOk, nameOk, posOk, bureauOk, unitOk, phoneOk, cidOk, roleOk];
       const done = checks.filter(Boolean).length;
       const total = checks.length;
       const pct = Math.round((done / total) * 100);
@@ -1648,12 +1712,18 @@
       const rank = normalizePoliceRank(document.getElementById('req-rank').value);
       const fullName = normalizeSpaces(document.getElementById('req-fullname').value);
       const position = normalizeSpaces(document.getElementById('req-position').value);
+      const bureau = document.getElementById('req-bureau').value.trim();
       const unit = normalizeSpaces(document.getElementById('req-unit').value);
       const phone = cleanNumericInput(document.getElementById('req-phone').value, 10);
       const citizenId = cleanNumericInput(document.getElementById('req-cid').value, 13);
       const roleRequested = document.getElementById('req-role').value;
       const userRemark = normalizeSpaces(document.getElementById('req-remark').value);
 
+      if (!bureau) {
+        showToast('กรุณาเลือก บช. / ภ. ต้นสังกัด', 'error');
+        document.getElementById('req-bureau').focus();
+        return;
+      }
       if (phone.length < 9) {
         showToast('กรุณากรอกเบอร์โทรศัพท์ให้ครบ 9-10 หลัก', 'error');
         document.getElementById('req-phone').focus();
@@ -1673,7 +1743,7 @@
       pendingSubmitPayload = {
         action: 'createRequest',
         source: 'Web Form',
-        rank, fullName, position, unit, phone, citizenId, roleRequested, userRemark
+        rank, fullName, position, bureau, unit, phone, citizenId, roleRequested, userRemark
       };
 
       const isChecksumValid = validateThaiCitizenId(citizenId);
@@ -1681,6 +1751,7 @@
 
       document.getElementById('presubmit-summary-body').innerHTML = `
         <div class="px-4 py-2.5 flex justify-between gap-3"><span class="text-slate-500">ยศ ชื่อ-สกุล</span><span class="font-bold text-right">${escapeHtml(rank + fullName)}</span></div>
+        <div class="px-4 py-2.5 flex justify-between gap-3"><span class="text-slate-500">บช. / ภ.</span><span class="font-bold text-right text-rtp-navy dark:text-amber-400">${escapeHtml(bureau)}</span></div>
         <div class="px-4 py-2.5 flex justify-between gap-3"><span class="text-slate-500">ตำแหน่ง / สังกัด</span><span class="font-semibold text-right">${escapeHtml(position + ' ' + unit)}</span></div>
         <div class="px-4 py-2.5 flex justify-between gap-3"><span class="text-slate-500">เบอร์โทรศัพท์</span><span class="font-mono font-bold text-right">${escapeHtml(formatPhoneDisplay(phone))}</span></div>
         <div class="px-4 py-2.5 flex justify-between gap-3"><span class="text-slate-500">เลขบัตร 13 หลัก</span><span class="font-mono font-bold text-right text-rtp-navy dark:text-amber-400">${escapeHtml(formatCitizenIdDisplay(citizenId))}</span></div>
@@ -1770,7 +1841,7 @@
         histBox.classList.add('hidden');
       }
 
-      const template = `เรียน Admin ขอสิทธิ์ใช้งานระบบ PRS\nรหัสคำขอ: ${requestId}\nผู้ขอ: ${payload.rank}${payload.fullName}\nตำแหน่ง/สังกัด: ${payload.position} ${payload.unit}\nระดับสิทธิ์: ${payload.roleRequested}\n(ส่งข้อมูลผ่านหน้าเว็บเรียบร้อยแล้วครับ)`;
+      const template = `เรียน Admin ขอสิทธิ์ใช้งานระบบ PRS\nรหัสคำขอ: ${requestId}\nผู้ขอ: ${payload.rank}${payload.fullName}\nบช.: ${payload.bureau || '-'}\nตำแหน่ง/สังกัด: ${payload.position} ${payload.unit}\nระดับสิทธิ์: ${payload.roleRequested}\n(ส่งข้อมูลผ่านหน้าเว็บเรียบร้อยแล้วครับ)`;
       document.getElementById('success-line-template').value = template;
       document.getElementById('modal-success').classList.remove('hidden');
     }
@@ -2078,6 +2149,11 @@
                 <span class="text-slate-500 dark:text-slate-400">ผู้ขอสิทธิ์</span>
                 <span class="font-bold text-right text-slate-900 dark:text-white">${escapeHtml((latest.rank || '') + (latest.fullName || '-'))}</span>
               </div>
+              ${latest.bureau ? `
+                <div class="px-4 py-2.5 flex justify-between gap-3">
+                  <span class="text-slate-500 dark:text-slate-400">บช. / ภ.</span>
+                  <span class="font-bold text-right text-rtp-navy dark:text-amber-400">${escapeHtml(latest.bureau)}</span>
+                </div>` : ''}
               <div class="px-4 py-2.5 flex justify-between gap-3">
                 <span class="text-slate-500 dark:text-slate-400">ตำแหน่ง / สังกัด</span>
                 <span class="font-semibold text-right text-slate-800 dark:text-slate-200">${escapeHtml(((latest.position || '') + ' ' + (latest.unit || '-')).trim())}</span>
@@ -2246,6 +2322,7 @@
           <tr>
             <td class="py-4 px-4"><div class="h-3.5 w-28 rounded skeleton mb-2"></div><div class="h-3 w-20 rounded skeleton"></div></td>
             <td class="py-4 px-4"><div class="h-4 w-44 rounded skeleton mb-2"></div><div class="h-3 w-36 rounded skeleton"></div></td>
+            <td class="py-4 px-4"><div class="h-5 w-16 rounded-full skeleton"></div></td>
             <td class="py-4 px-4"><div class="h-3.5 w-40 rounded skeleton mb-2"></div><div class="h-3 w-24 rounded skeleton"></div></td>
             <td class="py-4 px-4"><div class="h-6 w-24 rounded-full skeleton"></div></td>
             <td class="py-4 px-4"><div class="h-7 w-28 rounded-lg skeleton ml-auto"></div></td>
@@ -2341,6 +2418,8 @@
     function clearAdminFilters() {
       const searchEl = document.getElementById('filter-search');
       if (searchEl) searchEl.value = '';
+      const bureauEl = document.getElementById('filter-bureau');
+      if (bureauEl) bureauEl.value = 'ALL';
       setAdminStatusFilter('ALL');
     }
 
@@ -2381,6 +2460,7 @@
 
     function renderAdminTable() {
       const search = (document.getElementById('filter-search')?.value || '').toLowerCase();
+      const bureauFilter = document.getElementById('filter-bureau')?.value || 'ALL';
       const statusFilter = activeAdminStatusFilter;
 
       const cidCounts = {};
@@ -2400,8 +2480,9 @@
 
       const filtered = allRequests.filter(r => {
         const matchStatus = statusFilter === 'ALL' || r.status === statusFilter;
-        const text = `${r.requestId} ${r.rank} ${r.fullName} ${r.position} ${r.unit} ${r.phone} ${r.citizenId} ${r.roleRequested}`.toLowerCase();
-        return matchStatus && text.includes(search);
+        const matchBureau = bureauFilter === 'ALL' || (r.bureau || '') === bureauFilter;
+        const text = `${r.requestId} ${r.rank} ${r.fullName} ${r.position} ${r.bureau || ''} ${r.unit} ${r.phone} ${r.citizenId} ${r.roleRequested}`.toLowerCase();
+        return matchStatus && matchBureau && text.includes(search);
       });
 
       const tbody = document.getElementById('admin-table-body');
@@ -2415,12 +2496,12 @@
             </div>
             <p class="text-sm font-bold text-slate-600 dark:text-slate-300">ไม่พบรายการคำขอที่ตรงกับเงื่อนไข</p>
             <p class="text-xs text-slate-400">ลองเปลี่ยนคำค้นหาหรือสลับตัวกรองสถานะด้านบน</p>
-            ${(search || statusFilter !== 'ALL') ? `
+            ${(search || statusFilter !== 'ALL' || bureauFilter !== 'ALL') ? `
               <button type="button" onclick="clearAdminFilters()" class="mt-1 px-4 py-1.5 rounded-lg bg-rtp-navy hover:bg-rtp-navyLight text-white text-xs font-bold transition">
                 ล้างตัวกรองทั้งหมด
               </button>` : ''}
           </div>`;
-        if (tbody) tbody.innerHTML = `<tr><td colspan="5">${emptyInner}</td></tr>`;
+        if (tbody) tbody.innerHTML = `<tr><td colspan="6">${emptyInner}</td></tr>`;
         if (mobileBox) mobileBox.innerHTML = `<div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">${emptyInner}</div>`;
         return;
       }
@@ -2433,8 +2514,11 @@
         const dupPendingCount = pendingCidCounts[r.citizenId] || 0;
         const hadApprovedBefore = r.status === 'รอดำเนินการ' && approvedCidSet.has(r.citizenId);
         const displayFullName = `${r.rank}${r.fullName}`;
-        const quickReplyText = `เรียน ${displayFullName} (${r.unit || '-'}) แอดมินดำเนินการเปิดสิทธิ์ระบบ PRS ระดับ "${r.roleRequested}" เรียบร้อยแล้ว สามารถเข้าใช้งานได้ที่ ${PRS_LOGIN_URL} ครับ`;
+        const quickReplyText = `เรียน ${displayFullName} (${r.unit || '-'}${r.bureau ? ' ' + r.bureau : ''}) แอดมินดำเนินการเปิดสิทธิ์ระบบ PRS ระดับ "${r.roleRequested}" เรียบร้อยแล้ว สามารถเข้าใช้งานได้ที่ ${PRS_LOGIN_URL} ครับ`;
         const slaHtml = getSlaBadge(r.timestamp, r.status);
+        const bureauBadge = r.bureau
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rtp-navy/10 text-rtp-navy dark:bg-amber-500/20 dark:text-amber-300">${escapeHtml(r.bureau)}</span>`
+          : `<span class="text-xs text-slate-400">-</span>`;
         const alertBadges = `
           ${r.status === 'รอดำเนินการ' && dupPendingCount > 1 ? `<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 text-[10px] font-bold"><i class="fa-solid fa-triangle-exclamation mr-0.5"></i>รออนุมัติซ้ำ (${dupPendingCount})</span>` : ''}
           ${hadApprovedBefore ? `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300 text-[10px] font-bold"><i class="fa-solid fa-user-check mr-0.5"></i>เคยได้รับสิทธิ์แล้ว</span>` : ''}
@@ -2463,6 +2547,9 @@
                   <i class="fa-solid fa-phone text-[10px]"></i> ${escapeHtml(r.phone)} <i class="fa-regular fa-copy text-[10px] opacity-60"></i>
                 </button>
               </div>
+            </td>
+            <td class="py-3.5 px-4 align-top whitespace-nowrap">
+              ${bureauBadge}
             </td>
             <td class="py-3.5 px-4 align-top max-w-xs">
               <div class="text-xs font-bold text-rtp-navy dark:text-amber-300">${escapeHtml(r.roleRequested)}</div>
@@ -2502,6 +2589,7 @@
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="font-mono text-xs font-bold text-rtp-navy dark:text-amber-400">${escapeHtml(r.requestId)}</span>
                   <span class="px-1.5 py-0.5 rounded text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">${escapeHtml(r.source || 'Web')}</span>
+                  ${r.bureau ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rtp-navy/10 text-rtp-navy dark:bg-amber-500/20 dark:text-amber-300">${escapeHtml(r.bureau)}</span>` : ''}
                 </div>
                 <div class="text-[11px] text-slate-400 mt-0.5">${formatThaiDate(r.timestamp)}</div>
               </div>
@@ -2569,7 +2657,7 @@
       document.getElementById('upd-remark').value = item.adminRemark || '';
       document.getElementById('upd-req-summary').innerHTML = `
         <div class="font-mono font-bold text-rtp-navy dark:text-amber-400">${escapeHtml(item.requestId)}</div>
-        <div class="font-bold text-slate-900 dark:text-white">${escapeHtml(item.rank + item.fullName)} (${escapeHtml(item.unit || '-')})</div>
+        <div class="font-bold text-slate-900 dark:text-white">${escapeHtml(item.rank + item.fullName)} (${escapeHtml(item.unit || '-')}${item.bureau ? ' • ' + escapeHtml(item.bureau) : ''})</div>
         <div class="text-slate-600 dark:text-slate-300">สิทธิ์ที่ขอ: <strong>${escapeHtml(item.roleRequested)}</strong></div>
       `;
       document.getElementById('modal-status-update').classList.remove('hidden');
@@ -2638,7 +2726,7 @@
                 </div>
               </div>
               <div class="font-bold text-slate-800 dark:text-white">${escapeHtml(h.roleRequested)}</div>
-              <div class="text-[11px] text-slate-500">${escapeHtml((h.position || '') + ' ' + (h.unit || '-'))} • ช่องทาง: ${escapeHtml(h.source || '-')}</div>
+              <div class="text-[11px] text-slate-500">${escapeHtml((h.position || '') + ' ' + (h.unit || '-'))}${h.bureau ? ' • บช.: ' + escapeHtml(h.bureau) : ''} • ช่องทาง: ${escapeHtml(h.source || '-')}</div>
               <div class="text-[11px] text-slate-400">ยื่นเมื่อ: ${formatThaiDate(h.timestamp)} ${h.approvedDate ? `• ดำเนินการ: ${formatThaiDate(h.approvedDate)} (${escapeHtml(h.adminName || '-')})` : ''}</div>
               ${h.userRemark ? `<div class="text-[11px] text-slate-600 dark:text-slate-300">หมายเหตุผู้ขอ: ${escapeHtml(h.userRemark)}</div>` : ''}
               ${h.adminRemark ? `<div class="text-[11px] text-emerald-700 dark:text-emerald-400">หมายเหตุ Admin: ${escapeHtml(h.adminRemark)}</div>` : ''}
@@ -2683,6 +2771,24 @@
       return '';
     }
 
+    function detectBureauClient(text) {
+      const t = String(text || '');
+      if (/บช\.น\.|นครบาล/.test(t)) return 'บช.น.';
+      const regionMatch = t.match(/(?:^|[^ก-๙])(?:ตำรวจภูธรภาค|ภาค|ภ\.)\s*([1-9])(?![0-9])/);
+      if (regionMatch) return `ภ.${regionMatch[1]}`;
+      if (/บช\.ก\.|สอบสวนกลาง|บก\.ทล\.|ตำรวจทางหลวง/.test(t)) return 'บช.ก.';
+      if (/บช\.ทท\.|ตำรวจท่องเที่ยว/.test(t)) return 'บช.ทท.';
+      if (/บช\.ตชด\.|ตชด\./.test(t)) return 'บช.ตชด.';
+      if (/สตม\.|ตรวจคนเข้าเมือง/.test(t)) return 'สตม.';
+      if (/บช\.สอท\.|สอท\./.test(t)) return 'บช.สอท.';
+      if (/บช\.ปส\.|ปส\./.test(t)) return 'บช.ปส.';
+      if (/สพฐ\.ตร\./.test(t)) return 'สพฐ.ตร.';
+      if (/บช\.ศ\./.test(t)) return 'บช.ศ.';
+      if (/บช\.ส\./.test(t)) return 'บช.ส.';
+      if (/สง\.ผบ\.ตร\.|สำนักงานตำรวจแห่งชาติ/.test(t)) return 'สง.ผบ.ตร. / ตร.';
+      return '';
+    }
+
     function parseBulkSmartPaste() {
       const raw = normalizeThaiDigits(document.getElementById('bulk-paste-input').value || '').replace(/เเ/g, 'แ').trim();
       if (!raw) {
@@ -2694,6 +2800,7 @@
       const rankNameRegex = /(?:ว่าที่\s*)?(?:พล\.?ต\.?[อทต]\.?|พ\.?ต\.?[อทต]\.?|ร\.?ต\.?[อทต]\.?|ด\.?ต\.?|จ\.?ส\.?ต\.?|ส\.?ต\.?[อทต]\.?)(?:\s*\(หญิง\))?\s*[ก-๙]{2,}\s+[ก-๙]{2,}/;
 
       const defaultRole = matchRoleClient(raw.split('\n').slice(0, 2).join('\n')) || matchRoleClient(raw) || 'เจ้าหน้าที่ผู้บันทึกข้อมูล';
+      const defaultBureau = detectBureauClient(raw.split('\n').slice(0, 2).join('\n')) || detectBureauClient(raw);
       const defaultUnitMatch = raw.split('\n').slice(0, 2).join('\n').match(/(สน\.|สภ\.|บก\.|ภ\.จว\.|บช\.|กก\.)\s*[ก-๙0-9.\-]+?(?=\s|$|เบอร์|โทร|เลข|หมายเลข)/);
       const defaultUnit = defaultUnitMatch ? defaultUnitMatch[0].replace(/\s+/g, '') : '';
 
@@ -2748,6 +2855,7 @@
           rank: nameMatch ? normalizePoliceRank(`${nameMatch[1] || ''}${nameMatch[2] || ''}${nameMatch[3] || ''}`) : '',
           fullName: nameMatch ? `${nameMatch[4]} ${nameMatch[5]}`.trim() : '',
           position,
+          bureau: detectBureauClient(cleanBlk) || defaultBureau,
           unit: unitMatch ? unitMatch[0].replace(/\s+/g, '') : defaultUnit,
           phone,
           citizenId,
@@ -2780,14 +2888,9 @@
           <td class="p-2 space-y-1">
             <input type="text" value="${escapeHtml(it.position)}" placeholder="ตำแหน่ง" onchange="updateBulkRowField(${idx}, 'position', this.value)" class="w-36 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-transparent block">
             <input type="text" value="${escapeHtml(it.unit)}" placeholder="สังกัด" onchange="updateBulkRowField(${idx}, 'unit', this.value)" class="w-36 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-transparent block">
-          </td>
-          <td class="p-2 space-y-1 font-mono">
-            <input type="text" value="${escapeHtml(it.phone)}" placeholder="เบอร์โทร" onchange="updateBulkRowField(${idx}, 'phone', this.value)" class="w-32 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-transparent block">
-            <input type="text" value="${escapeHtml(it.citizenId)}" placeholder="เลข 13 หลัก" onchange="updateBulkRowField(${idx}, 'citizenId', this.value)" class="w-32 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-transparent block">
-          </td>
-          <td class="p-2">
-            <select onchange="updateBulkRowField(${idx}, 'roleRequested', this.value)" class="w-44 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
-              ${roleOptions.map(rn => `<option value="${escapeHtml(rn)}" ${rn === it.roleRequested ? 'selected' : ''}>${escapeHtml(rn)}</option>`).join('')}
+            <select onchange="updateBulkRowField(${idx}, 'bureau', this.value)" class="w-36 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 block">
+              <option value="">-- บช. --</option>
+              ${BUREAUS_DATA.map(b => `<option value="${escapeHtml(b.value)}" ${b.value === it.bureau ? 'selected' : ''}>${escapeHtml(b.value)}</option>`).join('')}
             </select>
           </td>
           <td class="p-2 text-center">
