@@ -94,6 +94,15 @@
     .dark ::-webkit-scrollbar-thumb { background: #475569; }
     details summary::-webkit-details-marker { display: none; }
     details[open] .faq-chevron { transform: rotate(180deg); }
+    /* ป้องกันตัวอักษรใน Dropdown เลือนหรือกลืนกับพื้นหลังทั้งโหมดสว่างและโหมดมืด */
+    select option {
+      background-color: #ffffff;
+      color: #1e293b;
+    }
+    .dark select option {
+      background-color: #0f172a;
+      color: #f1f5f9;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 overflow-x-hidden">
@@ -311,7 +320,7 @@
               <div>
                 <label for="req-bureau" class="block text-sm font-semibold mb-1">บช. / ภ. (กองบัญชาการ) <span class="text-red-500">*</span></label>
                 <select id="req-bureau" required onchange="updateFormProgress()"
-                        class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rtp-navy outline-none text-sm">
+                        class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-rtp-navy outline-none text-sm">
                   <option value="">-- กรุณาเลือก บช. / ภ. --</option>
                 </select>
                 <p class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
@@ -734,16 +743,25 @@
               <button type="button" id="pill-filter-อนุมัติแล้ว" onclick="setAdminStatusFilter('อนุมัติแล้ว')"
                       class="admin-filter-pill px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
                 <span>✅ อนุมัติแล้ว</span>
+                <span id="pill-count-approved" class="px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+              </button>
+              <button type="button" id="pill-filter-ไม่อนุมัติ/แก้ไขข้อมูล" onclick="setAdminStatusFilter('ไม่อนุมัติ/แก้ไขข้อมูล')"
+                      class="admin-filter-pill px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5">
+                <span>❌ แก้ไขข้อมูล</span>
+                <span id="pill-count-rejected" class="px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+              </button>
+            </div>
+
             <!-- Search Input & Bureau Filter -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div class="relative sm:col-span-2">
                 <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                 <input type="text" id="filter-search" oninput="renderAdminTable()" placeholder="ค้นหา ชื่อ, สังกัด, บช., เลขบัตร 13 หลัก, เบอร์โทร, รหัสคำขอ..."
-                       class="w-full pl-8 pr-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs outline-none focus:ring-2 focus:ring-rtp-navy">
+                       class="w-full pl-8 pr-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs outline-none focus:ring-2 focus:ring-rtp-navy">
               </div>
               <div>
                 <select id="filter-bureau" onchange="renderAdminTable()" aria-label="กรองตาม บช."
-                        class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold outline-none focus:ring-2 focus:ring-rtp-navy">
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs font-semibold outline-none focus:ring-2 focus:ring-rtp-navy">
                   <option value="ALL">บช. ทั้งหมด</option>
                 </select>
               </div>
@@ -1298,6 +1316,11 @@
 
     function initDeepLink() {
       try {
+        const params = new URLSearchParams(window.location.search);
+        const tab = (params.get('tab') || '').toLowerCase();
+        if (['request', 'status', 'guide', 'admin'].includes(tab)) {
+          switchTab(tab, false);
+        }
         // Optional Auto-Prefill parameters (?unit=...&bureau=...&role=...&event=...)
         const preUnit = params.get('unit');
         const preBureau = params.get('bureau');
@@ -2882,15 +2905,28 @@
       const roleOptions = ROLES_DATA.map(r => r.name);
 
       tbody.innerHTML = bulkParsedItems.map((it, idx) => `
-        <tr class="bg-white dark:bg-slate-800">
-          <td class="p-2"><input type="text" value="${escapeHtml(it.rank)}" onchange="updateBulkRowField(${idx}, 'rank', this.value)" class="w-20 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-transparent"></td>
-          <td class="p-2"><input type="text" value="${escapeHtml(it.fullName)}" onchange="updateBulkRowField(${idx}, 'fullName', this.value)" class="w-36 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-transparent"></td>
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30">
+          <td class="p-2">
+            <input type="text" value="${escapeHtml(it.rank)}" onchange="updateBulkRowField(${idx}, 'rank', this.value)" class="w-24 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-transparent">
+          </td>
+          <td class="p-2">
+            <input type="text" value="${escapeHtml(it.fullName)}" onchange="updateBulkRowField(${idx}, 'fullName', this.value)" class="w-36 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-transparent">
+          </td>
           <td class="p-2 space-y-1">
             <input type="text" value="${escapeHtml(it.position)}" placeholder="ตำแหน่ง" onchange="updateBulkRowField(${idx}, 'position', this.value)" class="w-36 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-transparent block">
             <input type="text" value="${escapeHtml(it.unit)}" placeholder="สังกัด" onchange="updateBulkRowField(${idx}, 'unit', this.value)" class="w-36 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-transparent block">
-            <select onchange="updateBulkRowField(${idx}, 'bureau', this.value)" class="w-36 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 block">
+            <select onchange="updateBulkRowField(${idx}, 'bureau', this.value)" class="w-36 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 block">
               <option value="">-- บช. --</option>
               ${BUREAUS_DATA.map(b => `<option value="${escapeHtml(b.value)}" ${b.value === it.bureau ? 'selected' : ''}>${escapeHtml(b.value)}</option>`).join('')}
+            </select>
+          </td>
+          <td class="p-2 space-y-1 font-mono">
+            <input type="text" value="${escapeHtml(it.phone)}" placeholder="เบอร์โทร" onchange="updateBulkRowField(${idx}, 'phone', this.value)" class="w-32 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-transparent block">
+            <input type="text" value="${escapeHtml(it.citizenId)}" placeholder="เลขบัตร 13 หลัก" onchange="updateBulkRowField(${idx}, 'citizenId', this.value)" class="w-36 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-transparent block">
+          </td>
+          <td class="p-2">
+            <select onchange="updateBulkRowField(${idx}, 'roleRequested', this.value)" class="w-48 px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+              ${roleOptions.map(rn => `<option value="${escapeHtml(rn)}" ${rn === it.roleRequested ? 'selected' : ''}>${escapeHtml(rn)}</option>`).join('')}
             </select>
           </td>
           <td class="p-2 text-center">
